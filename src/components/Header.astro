@@ -1,5 +1,5 @@
 ---
-// The site's bar, cloned from Shackles of War (see src/site/LICENSE). The landing gives its language; the other pages follow the language selector.
+// The site's bar, cloned from Shackles of War. The landing gives its language; the other pages follow the language selector.
 import AuthModal from './AuthModal.astro';
 import LanguageSelector from './LanguageSelector.astro';
 import { SOCIAL, TEXT, home, type Locale } from '../site/text';
@@ -64,7 +64,6 @@ const to = (path: string) => path.startsWith('#') ? { href: root + path, ...(loc
       <span class="mobile-legal-separator" aria-hidden="true">·</span>
       <a href="/terms/" {...both((x) => x.nav.terms)}>{t.nav.terms}</a>
     </div>
-    <div class="mobile-attribution"><a href="https://github.com/openfrontio/openfrontio" target="_blank" rel="noopener">© OpenFront and Contributors</a></div>
   </nav>
 </header>
 <AuthModal locale={locale} />

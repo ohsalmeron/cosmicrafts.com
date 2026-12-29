@@ -1,4 +1,4 @@
-// What moves on the landing: the explorer of ships and the leagues. Ported from Shackles of War (see LICENSE next to this file).
+// What moves on the landing: the explorer of ships and the leagues. Ported from Shackles of War.
 export {}; // a module: its names are its own
 const $ = <E extends HTMLElement>(selector: string) => document.querySelector<E>(selector)!;
 const calm = matchMedia('(prefers-reduced-motion: reduce)'), small = matchMedia('(max-width: 960px)');

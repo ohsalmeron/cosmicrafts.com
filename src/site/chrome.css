@@ -1,5 +1,5 @@
-/* The bar and the foot of every page, and what they share with the landing. Cloned from Shackles of War, AGPL-3.0: see LICENSE next to this file.
-   Copyright World of Unreal; copyright OpenFront and Contributors. Colours and faces are the game's (its src/ui/tokens.css). */
+/* The bar and the foot of every page, and what they share with the landing. Cloned from Shackles of War.
+   Colours and faces are the game's (its src/ui/tokens.css). */
 @font-face { font-family: Orbitron; src: url(/assets/site/fonts/Orbitron-Bold.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
 @font-face { font-family: Rajdhani; src: url(/assets/site/fonts/Rajdhani-Medium.woff2) format("woff2"); font-weight: 400 600; font-display: swap; }
 @font-face { font-family: Rajdhani; src: url(/assets/site/fonts/Rajdhani-Bold.woff2) format("woff2"); font-weight: 700 900; font-display: swap; }
@@ -451,9 +451,6 @@
   .footer-bottom > a {
     display: block;
   }
-  .footer-bottom .footer-attribution {
-    margin-top: 4px;
-  }
 }
 
 @media (max-width: 1120px) {
@@ -710,28 +707,6 @@
     color: rgba(255, 255, 255, 0.18);
     font-size: 14px;
     user-select: none;
-  }
-  .mobile-attribution {
-    flex: 0 0 auto;
-    margin-top: 0;
-    padding-top: 8px;
-    text-align: center;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 400;
-    letter-spacing: 0.04em;
-    line-height: 1.4;
-    text-transform: uppercase;
-    color: #7d90bd;
-  }
-  .mobile-attribution a {
-    color: inherit;
-    text-decoration: none;
-    transition: color 0.18s ease;
-  }
-  .mobile-attribution a:hover,
-  .mobile-attribution a:focus-visible {
-    color: var(--accent);
   }
 }
 
