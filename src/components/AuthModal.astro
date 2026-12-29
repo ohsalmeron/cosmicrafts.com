@@ -209,6 +209,13 @@ const es = locale === 'es', both = (en: string, es: string) => locale ? {} : { '
     modal?.classList.add('hidden');
   });
 
+  // Back from Google and the others without having got in (src/site/wouid.ts)
+  window.addEventListener('cc:sign-in-failed', () => {
+    modal?.classList.remove('hidden');
+    switchTab('social');
+    showError(say('Could not sign you in. Try again.', 'No se pudo iniciar sesión. Inténtalo otra vez.'));
+  });
+
   // Modal Open/Close listener
   window.addEventListener('wou:open-modal', () => {
     modal?.classList.remove('hidden');
