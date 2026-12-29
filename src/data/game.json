@@ -1,0 +1,3792 @@
+{
+ "ships": [
+  {
+   "art": "ALL_1",
+   "fleet": "ALL",
+   "name": "Barracuda",
+   "rarity": 3,
+   "text": {
+    "es": {
+     "rarity": "Legendaria",
+     "abilities": [
+      "Sus disparos estallan en un radio de 1.",
+      "Se repara sola: 24 de vida por segundo.",
+      "Puedes desplegar cartas a su alrededor, en un radio de 4."
+     ],
+     "facts": [
+      [
+       "Energía",
+       "5"
+      ],
+      [
+       "Llega en",
+       "1 s"
+      ],
+      [
+       "Blindaje",
+       "2"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Vida",
+       "text": "800",
+       "share": 0.64
+      },
+      {
+       "name": "Daño/s",
+       "text": "60",
+       "share": 0.15
+      },
+      {
+       "name": "Alcance",
+       "text": "6",
+       "share": 0.75
+      },
+      {
+       "name": "Velocidad",
+       "text": "1.1",
+       "share": 0.11
+      }
+     ]
+    },
+    "en": {
+     "rarity": "Legendary",
+     "abilities": [
+      "Its shots burst in a radius of 1.",
+      "Repairs itself: 24 health per second.",
+      "You can deploy cards around it, in a radius of 4."
+     ],
+     "facts": [
+      [
+       "Energy",
+       "5"
+      ],
+      [
+       "Arrives in",
+       "1 s"
+      ],
+      [
+       "Armor",
+       "2"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Health",
+       "text": "800",
+       "share": 0.64
+      },
+      {
+       "name": "Damage/s",
+       "text": "60",
+       "share": 0.15
+      },
+      {
+       "name": "Range",
+       "text": "6",
+       "share": 0.75
+      },
+      {
+       "name": "Speed",
+       "text": "1.1",
+       "share": 0.11
+      }
+     ]
+    }
+   }
+  },
+  {
+   "art": "ALL_2",
+   "fleet": "ALL",
+   "name": "Type I",
+   "rarity": 1,
+   "text": {
+    "es": {
+     "rarity": "Rara",
+     "abilities": [
+      "Pega más fuerte mientras más dañada está: hasta +42 por disparo."
+     ],
+     "facts": [
+      [
+       "Energía",
+       "2"
+      ],
+      [
+       "Llega en",
+       "0.5 s"
+      ],
+      [
+       "Blindaje",
+       "2"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Vida",
+       "text": "225",
+       "share": 0.18
+      },
+      {
+       "name": "Daño/s",
+       "text": "30",
+       "share": 0.08
+      },
+      {
+       "name": "Alcance",
+       "text": "3.1",
+       "share": 0.39
+      },
+      {
+       "name": "Velocidad",
+       "text": "1.5",
+       "share": 0.15
+      }
+     ]
+    },
+    "en": {
+     "rarity": "Rare",
+     "abilities": [
+      "Hits harder the more damaged it is: up to +42 per shot."
+     ],
+     "facts": [
+      [
+       "Energy",
+       "2"
+      ],
+      [
+       "Arrives in",
+       "0.5 s"
+      ],
+      [
+       "Armor",
+       "2"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Health",
+       "text": "225",
+       "share": 0.18
+      },
+      {
+       "name": "Damage/s",
+       "text": "30",
+       "share": 0.08
+      },
+      {
+       "name": "Range",
+       "text": "3.1",
+       "share": 0.39
+      },
+      {
+       "name": "Speed",
+       "text": "1.5",
+       "share": 0.15
+      }
+     ]
+    }
+   }
+  },
+  {
+   "art": "ALL_3",
+   "fleet": "ALL",
+   "name": "Conquest",
+   "rarity": 1,
+   "text": {
+    "es": {
+     "rarity": "Rara",
+     "abilities": [
+      "Lanza 4 disparos a la vez.",
+      "25% de probabilidad de disparo crítico: 50% más de daño.",
+      "Pega más fuerte mientras más dañada está: hasta +12 por disparo."
+     ],
+     "facts": [
+      [
+       "Energía",
+       "4"
+      ],
+      [
+       "Llega en",
+       "0.5 s"
+      ],
+      [
+       "Blindaje",
+       "3"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Vida",
+       "text": "320",
+       "share": 0.26
+      },
+      {
+       "name": "Daño/s",
+       "text": "48",
+       "share": 0.12
+      },
+      {
+       "name": "Alcance",
+       "text": "5",
+       "share": 0.63
+      },
+      {
+       "name": "Velocidad",
+       "text": "1.1",
+       "share": 0.11
+      }
+     ]
+    },
+    "en": {
+     "rarity": "Rare",
+     "abilities": [
+      "Fires 4 shots at a time.",
+      "25% chance of a critical shot: 50% more damage.",
+      "Hits harder the more damaged it is: up to +12 per shot."
+     ],
+     "facts": [
+      [
+       "Energy",
+       "4"
+      ],
+      [
+       "Arrives in",
+       "0.5 s"
+      ],
+      [
+       "Armor",
+       "3"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Health",
+       "text": "320",
+       "share": 0.26
+      },
+      {
+       "name": "Damage/s",
+       "text": "48",
+       "share": 0.12
+      },
+      {
+       "name": "Range",
+       "text": "5",
+       "share": 0.63
+      },
+      {
+       "name": "Speed",
+       "text": "1.1",
+       "share": 0.11
+      }
+     ]
+    }
+   }
+  },
+  {
+   "art": "ALL_4",
+   "fleet": "ALL",
+   "name": "Farragut",
+   "rarity": 2,
+   "text": {
+    "es": {
+     "rarity": "Épica",
+     "abilities": [
+      "Sus disparos estallan en un radio de 0.5."
+     ],
+     "facts": [
+      [
+       "Energía",
+       "7"
+      ],
+      [
+       "Llega en",
+       "1 s"
+      ],
+      [
+       "Blindaje",
+       "8"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Vida",
+       "text": "1,000",
+       "share": 0.8
+      },
+      {
+       "name": "Daño/s",
+       "text": "80",
+       "share": 0.2
+      },
+      {
+       "name": "Alcance",
+       "text": "2",
+       "share": 0.25
+      },
+      {
+       "name": "Velocidad",
+       "text": "1",
+       "share": 0.1
+      }
+     ]
+    },
+    "en": {
+     "rarity": "Epic",
+     "abilities": [
+      "Its shots burst in a radius of 0.5."
+     ],
+     "facts": [
+      [
+       "Energy",
+       "7"
+      ],
+      [
+       "Arrives in",
+       "1 s"
+      ],
+      [
+       "Armor",
+       "8"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Health",
+       "text": "1,000",
+       "share": 0.8
+      },
+      {
+       "name": "Damage/s",
+       "text": "80",
+       "share": 0.2
+      },
+      {
+       "name": "Range",
+       "text": "2",
+       "share": 0.25
+      },
+      {
+       "name": "Speed",
+       "text": "1",
+       "share": 0.1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "art": "ALL_5",
+   "fleet": "ALL",
+   "name": "Devastator",
+   "rarity": 3,
+   "text": {
+    "es": {
+     "rarity": "Legendaria",
+     "abilities": [
+      "Lanza 4 disparos a la vez.",
+      "25% de probabilidad de disparo crítico: 50% más de daño.",
+      "Roba vida: se repara con el 25% del daño de sus disparos."
+     ],
+     "facts": [
+      [
+       "Energía",
+       "4"
+      ],
+      [
+       "Llega en",
+       "0.4 s"
+      ],
+      [
+       "Blindaje",
+       "4"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Vida",
+       "text": "440",
+       "share": 0.35
+      },
+      {
+       "name": "Daño/s",
+       "text": "192",
+       "share": 0.48
+      },
+      {
+       "name": "Alcance",
+       "text": "2.5",
+       "share": 0.31
+      },
+      {
+       "name": "Velocidad",
+       "text": "0.95",
+       "share": 0.1
+      }
+     ]
+    },
+    "en": {
+     "rarity": "Legendary",
+     "abilities": [
+      "Fires 4 shots at a time.",
+      "25% chance of a critical shot: 50% more damage.",
+      "Steals life: repairs itself for 25% of the damage of its shots."
+     ],
+     "facts": [
+      [
+       "Energy",
+       "4"
+      ],
+      [
+       "Arrives in",
+       "0.4 s"
+      ],
+      [
+       "Armor",
+       "4"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Health",
+       "text": "440",
+       "share": 0.35
+      },
+      {
+       "name": "Damage/s",
+       "text": "192",
+       "share": 0.48
+      },
+      {
+       "name": "Range",
+       "text": "2.5",
+       "share": 0.31
+      },
+      {
+       "name": "Speed",
+       "text": "0.95",
+       "share": 0.1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "art": "ALL_6",
+   "fleet": "ALL",
+   "name": "Tigershark",
+   "rarity": 0,
+   "text": {
+    "es": {
+     "rarity": "Básica",
+     "abilities": [
+      "Sin habilidades especiales."
+     ],
+     "facts": [
+      [
+       "Energía",
+       "2"
+      ],
+      [
+       "Llega en",
+       "0.25 s"
+      ],
+      [
+       "Blindaje",
+       "2"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Vida",
+       "text": "225",
+       "share": 0.18
+      },
+      {
+       "name": "Daño/s",
+       "text": "12",
+       "share": 0.03
+      },
+      {
+       "name": "Alcance",
+       "text": "3",
+       "share": 0.38
+      },
+      {
+       "name": "Velocidad",
+       "text": "1.5",
+       "share": 0.15
+      }
+     ]
+    },
+    "en": {
+     "rarity": "Basic",
+     "abilities": [
+      "No special abilities."
+     ],
+     "facts": [
+      [
+       "Energy",
+       "2"
+      ],
+      [
+       "Arrives in",
+       "0.25 s"
+      ],
+      [
+       "Armor",
+       "2"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Health",
+       "text": "225",
+       "share": 0.18
+      },
+      {
+       "name": "Damage/s",
+       "text": "12",
+       "share": 0.03
+      },
+      {
+       "name": "Range",
+       "text": "3",
+       "share": 0.38
+      },
+      {
+       "name": "Speed",
+       "text": "1.5",
+       "share": 0.15
+      }
+     ]
+    }
+   }
+  },
+  {
+   "art": "ALL_7",
+   "fleet": "ALL",
+   "name": "Warhawk",
+   "rarity": 3,
+   "text": {
+    "es": {
+     "rarity": "Legendaria",
+     "abilities": [
+      "Sus disparos estallan en un radio de 0.7.",
+      "Roba vida: se repara con el 70% del daño de sus disparos.",
+      "Pega más fuerte mientras más dañada está: hasta +70 por disparo.",
+      "Embiste a su objetivo una y otra vez: 70 de daño que ignora el blindaje.",
+      "Explota al ser destruida: 70 de daño en un radio de 0.7."
+     ],
+     "facts": [
+      [
+       "Energía",
+       "7"
+      ],
+      [
+       "Llega en",
+       "0.5 s"
+      ],
+      [
+       "Blindaje",
+       "8"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Vida",
+       "text": "750",
+       "share": 0.6
+      },
+      {
+       "name": "Daño/s",
+       "text": "100",
+       "share": 0.25
+      },
+      {
+       "name": "Alcance",
+       "text": "0.85",
+       "share": 0.11
+      },
+      {
+       "name": "Velocidad",
+       "text": "2",
+       "share": 0.2
+      }
+     ]
+    },
+    "en": {
+     "rarity": "Legendary",
+     "abilities": [
+      "Its shots burst in a radius of 0.7.",
+      "Steals life: repairs itself for 70% of the damage of its shots.",
+      "Hits harder the more damaged it is: up to +70 per shot.",
+      "Rams its target again and again: 70 damage that ignores armor.",
+      "Explodes when destroyed: 70 damage in a radius of 0.7."
+     ],
+     "facts": [
+      [
+       "Energy",
+       "7"
+      ],
+      [
+       "Arrives in",
+       "0.5 s"
+      ],
+      [
+       "Armor",
+       "8"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Health",
+       "text": "750",
+       "share": 0.6
+      },
+      {
+       "name": "Damage/s",
+       "text": "100",
+       "share": 0.25
+      },
+      {
+       "name": "Range",
+       "text": "0.85",
+       "share": 0.11
+      },
+      {
+       "name": "Speed",
+       "text": "2",
+       "share": 0.2
+      }
+     ]
+    }
+   }
+  },
+  {
+   "art": "ALL_8",
+   "fleet": "ALL",
+   "name": "Predator",
+   "rarity": 3,
+   "text": {
+    "es": {
+     "rarity": "Legendaria",
+     "abilities": [
+      "Lanza 2 disparos a la vez.",
+      "25% de probabilidad de disparo crítico: 50% más de daño.",
+      "Roba vida: se repara con el 25% del daño de sus disparos."
+     ],
+     "facts": [
+      [
+       "Energía",
+       "5"
+      ],
+      [
+       "Llega en",
+       "0.5 s"
+      ],
+      [
+       "Blindaje",
+       "5"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Vida",
+       "text": "550",
+       "share": 0.44
+      },
+      {
+       "name": "Daño/s",
+       "text": "48",
+       "share": 0.12
+      },
+      {
+       "name": "Alcance",
+       "text": "2.65",
+       "share": 0.33
+      },
+      {
+       "name": "Velocidad",
+       "text": "1.5",
+       "share": 0.15
+      }
+     ]
+    },
+    "en": {
+     "rarity": "Legendary",
+     "abilities": [
+      "Fires 2 shots at a time.",
+      "25% chance of a critical shot: 50% more damage.",
+      "Steals life: repairs itself for 25% of the damage of its shots."
+     ],
+     "facts": [
+      [
+       "Energy",
+       "5"
+      ],
+      [
+       "Arrives in",
+       "0.5 s"
+      ],
+      [
+       "Armor",
+       "5"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Health",
+       "text": "550",
+       "share": 0.44
+      },
+      {
+       "name": "Damage/s",
+       "text": "48",
+       "share": 0.12
+      },
+      {
+       "name": "Range",
+       "text": "2.65",
+       "share": 0.33
+      },
+      {
+       "name": "Speed",
+       "text": "1.5",
+       "share": 0.15
+      }
+     ]
+    }
+   }
+  },
+  {
+   "art": "ALL_9",
+   "fleet": "ALL",
+   "name": "Blackbird",
+   "rarity": 1,
+   "text": {
+    "es": {
+     "rarity": "Rara",
+     "abilities": [
+      "Sin habilidades especiales."
+     ],
+     "facts": [
+      [
+       "Energía",
+       "2"
+      ],
+      [
+       "Llega en",
+       "0.25 s"
+      ],
+      [
+       "Blindaje",
+       "2"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Vida",
+       "text": "225",
+       "share": 0.18
+      },
+      {
+       "name": "Daño/s",
+       "text": "19",
+       "share": 0.05
+      },
+      {
+       "name": "Alcance",
+       "text": "4",
+       "share": 0.5
+      },
+      {
+       "name": "Velocidad",
+       "text": "1.45",
+       "share": 0.14
+      }
+     ]
+    },
+    "en": {
+     "rarity": "Rare",
+     "abilities": [
+      "No special abilities."
+     ],
+     "facts": [
+      [
+       "Energy",
+       "2"
+      ],
+      [
+       "Arrives in",
+       "0.25 s"
+      ],
+      [
+       "Armor",
+       "2"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Health",
+       "text": "225",
+       "share": 0.18
+      },
+      {
+       "name": "Damage/s",
+       "text": "19",
+       "share": 0.05
+      },
+      {
+       "name": "Range",
+       "text": "4",
+       "share": 0.5
+      },
+      {
+       "name": "Speed",
+       "text": "1.45",
+       "share": 0.14
+      }
+     ]
+    }
+   }
+  },
+  {
+   "art": "SPI_1",
+   "fleet": "SPI",
+   "name": "Chacalot",
+   "rarity": 1,
+   "text": {
+    "es": {
+     "rarity": "Rara",
+     "abilities": [
+      "Sin habilidades especiales."
+     ],
+     "facts": [
+      [
+       "Energía",
+       "9"
+      ],
+      [
+       "Llega en",
+       "0.5 s"
+      ],
+      [
+       "Blindaje",
+       "5"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Vida",
+       "text": "560",
+       "share": 0.45
+      },
+      {
+       "name": "Daño/s",
+       "text": "40",
+       "share": 0.1
+      },
+      {
+       "name": "Alcance",
+       "text": "5",
+       "share": 0.63
+      },
+      {
+       "name": "Velocidad",
+       "text": "0.45",
+       "share": 0.05
+      }
+     ]
+    },
+    "en": {
+     "rarity": "Rare",
+     "abilities": [
+      "No special abilities."
+     ],
+     "facts": [
+      [
+       "Energy",
+       "9"
+      ],
+      [
+       "Arrives in",
+       "0.5 s"
+      ],
+      [
+       "Armor",
+       "5"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Health",
+       "text": "560",
+       "share": 0.45
+      },
+      {
+       "name": "Damage/s",
+       "text": "40",
+       "share": 0.1
+      },
+      {
+       "name": "Range",
+       "text": "5",
+       "share": 0.63
+      },
+      {
+       "name": "Speed",
+       "text": "0.45",
+       "share": 0.05
+      }
+     ]
+    }
+   }
+  },
+  {
+   "art": "SPI_2",
+   "fleet": "SPI",
+   "name": "Crab",
+   "rarity": 3,
+   "text": {
+    "es": {
+     "rarity": "Legendaria",
+     "abilities": [
+      "Sus disparos estallan en un radio de 0.25.",
+      "50% de probabilidad de disparo crítico: 50% más de daño."
+     ],
+     "facts": [
+      [
+       "Energía",
+       "4"
+      ],
+      [
+       "Llega en",
+       "0.5 s"
+      ],
+      [
+       "Blindaje",
+       "6"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Vida",
+       "text": "890",
+       "share": 0.71
+      },
+      {
+       "name": "Daño/s",
+       "text": "60",
+       "share": 0.15
+      },
+      {
+       "name": "Alcance",
+       "text": "3",
+       "share": 0.38
+      },
+      {
+       "name": "Velocidad",
+       "text": "1.25",
+       "share": 0.13
+      }
+     ]
+    },
+    "en": {
+     "rarity": "Legendary",
+     "abilities": [
+      "Its shots burst in a radius of 0.25.",
+      "50% chance of a critical shot: 50% more damage."
+     ],
+     "facts": [
+      [
+       "Energy",
+       "4"
+      ],
+      [
+       "Arrives in",
+       "0.5 s"
+      ],
+      [
+       "Armor",
+       "6"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Health",
+       "text": "890",
+       "share": 0.71
+      },
+      {
+       "name": "Damage/s",
+       "text": "60",
+       "share": 0.15
+      },
+      {
+       "name": "Range",
+       "text": "3",
+       "share": 0.38
+      },
+      {
+       "name": "Speed",
+       "text": "1.25",
+       "share": 0.13
+      }
+     ]
+    }
+   }
+  },
+  {
+   "art": "SPI_3",
+   "fleet": "SPI",
+   "name": "Goblin",
+   "rarity": 1,
+   "text": {
+    "es": {
+     "rarity": "Rara",
+     "abilities": [
+      "Lanza 2 disparos a la vez.",
+      "Aumenta en 1 tu límite de energía mientras esté en el campo.",
+      "Puedes desplegar cartas a su alrededor, en un radio de 4."
+     ],
+     "facts": [
+      [
+       "Energía",
+       "4"
+      ],
+      [
+       "Llega en",
+       "0.8 s"
+      ],
+      [
+       "Blindaje",
+       "8"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Vida",
+       "text": "360",
+       "share": 0.29
+      },
+      {
+       "name": "Daño/s",
+       "text": "24",
+       "share": 0.06
+      },
+      {
+       "name": "Alcance",
+       "text": "2.5",
+       "share": 0.31
+      },
+      {
+       "name": "Velocidad",
+       "text": "1",
+       "share": 0.1
+      }
+     ]
+    },
+    "en": {
+     "rarity": "Rare",
+     "abilities": [
+      "Fires 2 shots at a time.",
+      "Raises your energy limit by 1 while it is on the field.",
+      "You can deploy cards around it, in a radius of 4."
+     ],
+     "facts": [
+      [
+       "Energy",
+       "4"
+      ],
+      [
+       "Arrives in",
+       "0.8 s"
+      ],
+      [
+       "Armor",
+       "8"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Health",
+       "text": "360",
+       "share": 0.29
+      },
+      {
+       "name": "Damage/s",
+       "text": "24",
+       "share": 0.06
+      },
+      {
+       "name": "Range",
+       "text": "2.5",
+       "share": 0.31
+      },
+      {
+       "name": "Speed",
+       "text": "1",
+       "share": 0.1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "art": "SPI_4",
+   "fleet": "SPI",
+   "name": "Manta",
+   "rarity": 2,
+   "text": {
+    "es": {
+     "rarity": "Épica",
+     "abilities": [
+      "Lanza 2 disparos a la vez.",
+      "Uno de cada 2 disparos estalla en un radio de 0.25."
+     ],
+     "facts": [
+      [
+       "Energía",
+       "4"
+      ],
+      [
+       "Llega en",
+       "0.5 s"
+      ],
+      [
+       "Blindaje",
+       "4"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Vida",
+       "text": "420",
+       "share": 0.34
+      },
+      {
+       "name": "Daño/s",
+       "text": "60",
+       "share": 0.15
+      },
+      {
+       "name": "Alcance",
+       "text": "6",
+       "share": 0.75
+      },
+      {
+       "name": "Velocidad",
+       "text": "1",
+       "share": 0.1
+      }
+     ]
+    },
+    "en": {
+     "rarity": "Epic",
+     "abilities": [
+      "Fires 2 shots at a time.",
+      "One of every 2 shots bursts in a radius of 0.25."
+     ],
+     "facts": [
+      [
+       "Energy",
+       "4"
+      ],
+      [
+       "Arrives in",
+       "0.5 s"
+      ],
+      [
+       "Armor",
+       "4"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Health",
+       "text": "420",
+       "share": 0.34
+      },
+      {
+       "name": "Damage/s",
+       "text": "60",
+       "share": 0.15
+      },
+      {
+       "name": "Range",
+       "text": "6",
+       "share": 0.75
+      },
+      {
+       "name": "Speed",
+       "text": "1",
+       "share": 0.1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "art": "SPI_5",
+   "fleet": "SPI",
+   "name": "Angler",
+   "rarity": 1,
+   "text": {
+    "es": {
+     "rarity": "Rara",
+     "abilities": [
+      "Sus disparos estallan en un radio de 0.5."
+     ],
+     "facts": [
+      [
+       "Energía",
+       "4"
+      ],
+      [
+       "Llega en",
+       "0.5 s"
+      ],
+      [
+       "Blindaje",
+       "3"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Vida",
+       "text": "360",
+       "share": 0.29
+      },
+      {
+       "name": "Daño/s",
+       "text": "40",
+       "share": 0.1
+      },
+      {
+       "name": "Alcance",
+       "text": "7",
+       "share": 0.88
+      },
+      {
+       "name": "Velocidad",
+       "text": "1.1",
+       "share": 0.11
+      }
+     ]
+    },
+    "en": {
+     "rarity": "Rare",
+     "abilities": [
+      "Its shots burst in a radius of 0.5."
+     ],
+     "facts": [
+      [
+       "Energy",
+       "4"
+      ],
+      [
+       "Arrives in",
+       "0.5 s"
+      ],
+      [
+       "Armor",
+       "3"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Health",
+       "text": "360",
+       "share": 0.29
+      },
+      {
+       "name": "Damage/s",
+       "text": "40",
+       "share": 0.1
+      },
+      {
+       "name": "Range",
+       "text": "7",
+       "share": 0.88
+      },
+      {
+       "name": "Speed",
+       "text": "1.1",
+       "share": 0.11
+      }
+     ]
+    }
+   }
+  },
+  {
+   "art": "SPI_6",
+   "fleet": "SPI",
+   "name": "Hammer",
+   "rarity": 1,
+   "text": {
+    "es": {
+     "rarity": "Rara",
+     "abilities": [
+      "Sus disparos estallan en un radio de 1.",
+      "Explota al ser destruida: 400 de daño en un radio de 4.",
+      "Cuenta como 6 naves para tu límite de naves."
+     ],
+     "facts": [
+      [
+       "Energía",
+       "8"
+      ],
+      [
+       "Llega en",
+       "0.75 s"
+      ],
+      [
+       "Blindaje",
+       "12"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Vida",
+       "text": "1,200",
+       "share": 0.96
+      },
+      {
+       "name": "Daño/s",
+       "text": "140",
+       "share": 0.35
+      },
+      {
+       "name": "Alcance",
+       "text": "1.25",
+       "share": 0.16
+      },
+      {
+       "name": "Velocidad",
+       "text": "2",
+       "share": 0.2
+      }
+     ]
+    },
+    "en": {
+     "rarity": "Rare",
+     "abilities": [
+      "Its shots burst in a radius of 1.",
+      "Explodes when destroyed: 400 damage in a radius of 4.",
+      "Counts as 6 ships toward your ship limit."
+     ],
+     "facts": [
+      [
+       "Energy",
+       "8"
+      ],
+      [
+       "Arrives in",
+       "0.75 s"
+      ],
+      [
+       "Armor",
+       "12"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Health",
+       "text": "1,200",
+       "share": 0.96
+      },
+      {
+       "name": "Damage/s",
+       "text": "140",
+       "share": 0.35
+      },
+      {
+       "name": "Range",
+       "text": "1.25",
+       "share": 0.16
+      },
+      {
+       "name": "Speed",
+       "text": "2",
+       "share": 0.2
+      }
+     ]
+    }
+   }
+  },
+  {
+   "art": "SPI_7",
+   "fleet": "SPI",
+   "name": "Corsair",
+   "rarity": 1,
+   "text": {
+    "es": {
+     "rarity": "Rara",
+     "abilities": [
+      "Lanza 4 disparos a la vez.",
+      "Uno de cada 4 disparos estalla en un radio de 1.",
+      "32% de probabilidad de disparo crítico: 50% más de daño.",
+      "Explota al ser destruida: 32 de daño en un radio de 3.2."
+     ],
+     "facts": [
+      [
+       "Energía",
+       "3"
+      ],
+      [
+       "Llega en",
+       "0.32 s"
+      ],
+      [
+       "Blindaje",
+       "6"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Vida",
+       "text": "280",
+       "share": 0.22
+      },
+      {
+       "name": "Daño/s",
+       "text": "64",
+       "share": 0.16
+      },
+      {
+       "name": "Alcance",
+       "text": "3.5",
+       "share": 0.44
+      },
+      {
+       "name": "Velocidad",
+       "text": "1.1",
+       "share": 0.11
+      }
+     ]
+    },
+    "en": {
+     "rarity": "Rare",
+     "abilities": [
+      "Fires 4 shots at a time.",
+      "One of every 4 shots bursts in a radius of 1.",
+      "32% chance of a critical shot: 50% more damage.",
+      "Explodes when destroyed: 32 damage in a radius of 3.2."
+     ],
+     "facts": [
+      [
+       "Energy",
+       "3"
+      ],
+      [
+       "Arrives in",
+       "0.32 s"
+      ],
+      [
+       "Armor",
+       "6"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Health",
+       "text": "280",
+       "share": 0.22
+      },
+      {
+       "name": "Damage/s",
+       "text": "64",
+       "share": 0.16
+      },
+      {
+       "name": "Range",
+       "text": "3.5",
+       "share": 0.44
+      },
+      {
+       "name": "Speed",
+       "text": "1.1",
+       "share": 0.11
+      }
+     ]
+    }
+   }
+  },
+  {
+   "art": "SPI_8",
+   "fleet": "SPI",
+   "name": "Victoria",
+   "rarity": 1,
+   "text": {
+    "es": {
+     "rarity": "Rara",
+     "abilities": [
+      "70% de probabilidad de disparo crítico: 50% más de daño.",
+      "Roba vida: se repara con el 70% del daño de sus disparos.",
+      "Embiste a su objetivo una y otra vez: 10 de daño que ignora el blindaje."
+     ],
+     "facts": [
+      [
+       "Energía",
+       "7"
+      ],
+      [
+       "Llega en",
+       "0.5 s"
+      ],
+      [
+       "Blindaje",
+       "7"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Vida",
+       "text": "700",
+       "share": 0.56
+      },
+      {
+       "name": "Daño/s",
+       "text": "100",
+       "share": 0.25
+      },
+      {
+       "name": "Alcance",
+       "text": "0.95",
+       "share": 0.12
+      },
+      {
+       "name": "Velocidad",
+       "text": "2",
+       "share": 0.2
+      }
+     ]
+    },
+    "en": {
+     "rarity": "Rare",
+     "abilities": [
+      "70% chance of a critical shot: 50% more damage.",
+      "Steals life: repairs itself for 70% of the damage of its shots.",
+      "Rams its target again and again: 10 damage that ignores armor."
+     ],
+     "facts": [
+      [
+       "Energy",
+       "7"
+      ],
+      [
+       "Arrives in",
+       "0.5 s"
+      ],
+      [
+       "Armor",
+       "7"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Health",
+       "text": "700",
+       "share": 0.56
+      },
+      {
+       "name": "Damage/s",
+       "text": "100",
+       "share": 0.25
+      },
+      {
+       "name": "Range",
+       "text": "0.95",
+       "share": 0.12
+      },
+      {
+       "name": "Speed",
+       "text": "2",
+       "share": 0.2
+      }
+     ]
+    }
+   }
+  },
+  {
+   "art": "SPI_9",
+   "fleet": "SPI",
+   "name": "Monster",
+   "rarity": 2,
+   "text": {
+    "es": {
+     "rarity": "Épica",
+     "abilities": [
+      "Lanza 2 disparos a la vez.",
+      "35% de probabilidad de disparo crítico: 50% más de daño.",
+      "Roba vida: se repara con el 35% del daño de sus disparos."
+     ],
+     "facts": [
+      [
+       "Energía",
+       "5"
+      ],
+      [
+       "Llega en",
+       "0.35 s"
+      ],
+      [
+       "Blindaje",
+       "3"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Vida",
+       "text": "390",
+       "share": 0.31
+      },
+      {
+       "name": "Daño/s",
+       "text": "91",
+       "share": 0.23
+      },
+      {
+       "name": "Alcance",
+       "text": "6",
+       "share": 0.75
+      },
+      {
+       "name": "Velocidad",
+       "text": "1.1",
+       "share": 0.11
+      }
+     ]
+    },
+    "en": {
+     "rarity": "Epic",
+     "abilities": [
+      "Fires 2 shots at a time.",
+      "35% chance of a critical shot: 50% more damage.",
+      "Steals life: repairs itself for 35% of the damage of its shots."
+     ],
+     "facts": [
+      [
+       "Energy",
+       "5"
+      ],
+      [
+       "Arrives in",
+       "0.35 s"
+      ],
+      [
+       "Armor",
+       "3"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Health",
+       "text": "390",
+       "share": 0.31
+      },
+      {
+       "name": "Damage/s",
+       "text": "91",
+       "share": 0.23
+      },
+      {
+       "name": "Range",
+       "text": "6",
+       "share": 0.75
+      },
+      {
+       "name": "Speed",
+       "text": "1.1",
+       "share": 0.11
+      }
+     ]
+    }
+   }
+  },
+  {
+   "art": "SPI_10",
+   "fleet": "SPI",
+   "name": "Blitzer",
+   "rarity": 1,
+   "text": {
+    "es": {
+     "rarity": "Rara",
+     "abilities": [
+      "Sus disparos estallan en un radio de 1."
+     ],
+     "facts": [
+      [
+       "Energía",
+       "8"
+      ],
+      [
+       "Llega en",
+       "0.5 s"
+      ],
+      [
+       "Blindaje",
+       "8"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Vida",
+       "text": "560",
+       "share": 0.45
+      },
+      {
+       "name": "Daño/s",
+       "text": "40",
+       "share": 0.1
+      },
+      {
+       "name": "Alcance",
+       "text": "8",
+       "share": 1
+      },
+      {
+       "name": "Velocidad",
+       "text": "1.1",
+       "share": 0.11
+      }
+     ]
+    },
+    "en": {
+     "rarity": "Rare",
+     "abilities": [
+      "Its shots burst in a radius of 1."
+     ],
+     "facts": [
+      [
+       "Energy",
+       "8"
+      ],
+      [
+       "Arrives in",
+       "0.5 s"
+      ],
+      [
+       "Armor",
+       "8"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Health",
+       "text": "560",
+       "share": 0.45
+      },
+      {
+       "name": "Damage/s",
+       "text": "40",
+       "share": 0.1
+      },
+      {
+       "name": "Range",
+       "text": "8",
+       "share": 1
+      },
+      {
+       "name": "Speed",
+       "text": "1.1",
+       "share": 0.11
+      }
+     ]
+    }
+   }
+  },
+  {
+   "art": "SPI_11",
+   "fleet": "SPI",
+   "name": "Intersecta",
+   "rarity": 2,
+   "text": {
+    "es": {
+     "rarity": "Épica",
+     "abilities": [
+      "Sus disparos estallan en un radio de 0.25.",
+      "Explota al ser destruida: 80 de daño en un radio de 2.5."
+     ],
+     "facts": [
+      [
+       "Energía",
+       "2"
+      ],
+      [
+       "Llega en",
+       "0.25 s"
+      ],
+      [
+       "Blindaje",
+       "2"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Vida",
+       "text": "200",
+       "share": 0.16
+      },
+      {
+       "name": "Daño/s",
+       "text": "100",
+       "share": 0.25
+      },
+      {
+       "name": "Alcance",
+       "text": "0.1",
+       "share": 0.01
+      },
+      {
+       "name": "Velocidad",
+       "text": "10",
+       "share": 1
+      }
+     ]
+    },
+    "en": {
+     "rarity": "Epic",
+     "abilities": [
+      "Its shots burst in a radius of 0.25.",
+      "Explodes when destroyed: 80 damage in a radius of 2.5."
+     ],
+     "facts": [
+      [
+       "Energy",
+       "2"
+      ],
+      [
+       "Arrives in",
+       "0.25 s"
+      ],
+      [
+       "Armor",
+       "2"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Health",
+       "text": "200",
+       "share": 0.16
+      },
+      {
+       "name": "Damage/s",
+       "text": "100",
+       "share": 0.25
+      },
+      {
+       "name": "Range",
+       "text": "0.1",
+       "share": 0.01
+      },
+      {
+       "name": "Speed",
+       "text": "10",
+       "share": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "art": "SPI_12",
+   "fleet": "SPI",
+   "name": "Stinger",
+   "rarity": 1,
+   "text": {
+    "es": {
+     "rarity": "Rara",
+     "abilities": [
+      "Roba vida: se repara con el 100% del daño de sus disparos.",
+      "Embiste a su objetivo una y otra vez: 10 de daño que ignora el blindaje."
+     ],
+     "facts": [
+      [
+       "Energía",
+       "1"
+      ],
+      [
+       "Llega en",
+       "0.5 s"
+      ],
+      [
+       "Blindaje",
+       "3"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Vida",
+       "text": "400",
+       "share": 0.32
+      },
+      {
+       "name": "Daño/s",
+       "text": "100",
+       "share": 0.25
+      },
+      {
+       "name": "Alcance",
+       "text": "1.1",
+       "share": 0.14
+      },
+      {
+       "name": "Velocidad",
+       "text": "2.25",
+       "share": 0.23
+      }
+     ]
+    },
+    "en": {
+     "rarity": "Rare",
+     "abilities": [
+      "Steals life: repairs itself for 100% of the damage of its shots.",
+      "Rams its target again and again: 10 damage that ignores armor."
+     ],
+     "facts": [
+      [
+       "Energy",
+       "1"
+      ],
+      [
+       "Arrives in",
+       "0.5 s"
+      ],
+      [
+       "Armor",
+       "3"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Health",
+       "text": "400",
+       "share": 0.32
+      },
+      {
+       "name": "Damage/s",
+       "text": "100",
+       "share": 0.25
+      },
+      {
+       "name": "Range",
+       "text": "1.1",
+       "share": 0.14
+      },
+      {
+       "name": "Speed",
+       "text": "2.25",
+       "share": 0.23
+      }
+     ]
+    }
+   }
+  },
+  {
+   "art": "SPI_13",
+   "fleet": "SPI",
+   "name": "Swarmer",
+   "rarity": 1,
+   "text": {
+    "es": {
+     "rarity": "Rara",
+     "abilities": [
+      "Explota al ser destruida: 65 de daño en un radio de 3."
+     ],
+     "facts": [
+      [
+       "Energía",
+       "1"
+      ],
+      [
+       "Llega en",
+       "0.25 s"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Vida",
+       "text": "65",
+       "share": 0.05
+      },
+      {
+       "name": "Daño/s",
+       "text": "20",
+       "share": 0.05
+      },
+      {
+       "name": "Alcance",
+       "text": "0.85",
+       "share": 0.11
+      },
+      {
+       "name": "Velocidad",
+       "text": "10",
+       "share": 1
+      }
+     ]
+    },
+    "en": {
+     "rarity": "Rare",
+     "abilities": [
+      "Explodes when destroyed: 65 damage in a radius of 3."
+     ],
+     "facts": [
+      [
+       "Energy",
+       "1"
+      ],
+      [
+       "Arrives in",
+       "0.25 s"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Health",
+       "text": "65",
+       "share": 0.05
+      },
+      {
+       "name": "Damage/s",
+       "text": "20",
+       "share": 0.05
+      },
+      {
+       "name": "Range",
+       "text": "0.85",
+       "share": 0.11
+      },
+      {
+       "name": "Speed",
+       "text": "10",
+       "share": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "art": "SPI_14",
+   "fleet": "SPI",
+   "name": "Vega",
+   "rarity": 1,
+   "text": {
+    "es": {
+     "rarity": "Rara",
+     "abilities": [
+      "Lanza 2 disparos a la vez."
+     ],
+     "facts": [
+      [
+       "Energía",
+       "3"
+      ],
+      [
+       "Llega en",
+       "0.5 s"
+      ],
+      [
+       "Blindaje",
+       "2"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Vida",
+       "text": "240",
+       "share": 0.19
+      },
+      {
+       "name": "Daño/s",
+       "text": "64",
+       "share": 0.16
+      },
+      {
+       "name": "Alcance",
+       "text": "5",
+       "share": 0.63
+      },
+      {
+       "name": "Velocidad",
+       "text": "2",
+       "share": 0.2
+      }
+     ]
+    },
+    "en": {
+     "rarity": "Rare",
+     "abilities": [
+      "Fires 2 shots at a time."
+     ],
+     "facts": [
+      [
+       "Energy",
+       "3"
+      ],
+      [
+       "Arrives in",
+       "0.5 s"
+      ],
+      [
+       "Armor",
+       "2"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Health",
+       "text": "240",
+       "share": 0.19
+      },
+      {
+       "name": "Damage/s",
+       "text": "64",
+       "share": 0.16
+      },
+      {
+       "name": "Range",
+       "text": "5",
+       "share": 0.63
+      },
+      {
+       "name": "Speed",
+       "text": "2",
+       "share": 0.2
+      }
+     ]
+    }
+   }
+  },
+  {
+   "art": "SPI_15",
+   "fleet": "SPI",
+   "name": "Vespid",
+   "rarity": 1,
+   "text": {
+    "es": {
+     "rarity": "Rara",
+     "abilities": [
+      "Lanza 2 disparos a la vez."
+     ],
+     "facts": [
+      [
+       "Energía",
+       "1"
+      ],
+      [
+       "Llega en",
+       "0.25 s"
+      ],
+      [
+       "Blindaje",
+       "1"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Vida",
+       "text": "75",
+       "share": 0.06
+      },
+      {
+       "name": "Daño/s",
+       "text": "96",
+       "share": 0.24
+      },
+      {
+       "name": "Alcance",
+       "text": "3.5",
+       "share": 0.44
+      },
+      {
+       "name": "Velocidad",
+       "text": "1.75",
+       "share": 0.18
+      }
+     ]
+    },
+    "en": {
+     "rarity": "Rare",
+     "abilities": [
+      "Fires 2 shots at a time."
+     ],
+     "facts": [
+      [
+       "Energy",
+       "1"
+      ],
+      [
+       "Arrives in",
+       "0.25 s"
+      ],
+      [
+       "Armor",
+       "1"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Health",
+       "text": "75",
+       "share": 0.06
+      },
+      {
+       "name": "Damage/s",
+       "text": "96",
+       "share": 0.24
+      },
+      {
+       "name": "Range",
+       "text": "3.5",
+       "share": 0.44
+      },
+      {
+       "name": "Speed",
+       "text": "1.75",
+       "share": 0.18
+      }
+     ]
+    }
+   }
+  },
+  {
+   "art": "WEB_1",
+   "fleet": "WEB",
+   "name": "CR2",
+   "rarity": 0,
+   "text": {
+    "es": {
+     "rarity": "Básica",
+     "abilities": [
+      "Lanza 2 disparos a la vez."
+     ],
+     "facts": [
+      [
+       "Energía",
+       "0"
+      ],
+      [
+       "Llega en",
+       "0.5 s"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Vida",
+       "text": "65",
+       "share": 0.05
+      },
+      {
+       "name": "Daño/s",
+       "text": "12",
+       "share": 0.03
+      },
+      {
+       "name": "Alcance",
+       "text": "2.5",
+       "share": 0.31
+      },
+      {
+       "name": "Velocidad",
+       "text": "1",
+       "share": 0.1
+      }
+     ]
+    },
+    "en": {
+     "rarity": "Basic",
+     "abilities": [
+      "Fires 2 shots at a time."
+     ],
+     "facts": [
+      [
+       "Energy",
+       "0"
+      ],
+      [
+       "Arrives in",
+       "0.5 s"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Health",
+       "text": "65",
+       "share": 0.05
+      },
+      {
+       "name": "Damage/s",
+       "text": "12",
+       "share": 0.03
+      },
+      {
+       "name": "Range",
+       "text": "2.5",
+       "share": 0.31
+      },
+      {
+       "name": "Speed",
+       "text": "1",
+       "share": 0.1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "art": "WEB_2",
+   "fleet": "WEB",
+   "name": "CR3",
+   "rarity": 1,
+   "text": {
+    "es": {
+     "rarity": "Rara",
+     "abilities": [
+      "25% de probabilidad de disparo crítico: 50% más de daño."
+     ],
+     "facts": [
+      [
+       "Energía",
+       "2"
+      ],
+      [
+       "Llega en",
+       "0.25 s"
+      ],
+      [
+       "Blindaje",
+       "2"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Vida",
+       "text": "225",
+       "share": 0.18
+      },
+      {
+       "name": "Daño/s",
+       "text": "40",
+       "share": 0.1
+      },
+      {
+       "name": "Alcance",
+       "text": "4",
+       "share": 0.5
+      },
+      {
+       "name": "Velocidad",
+       "text": "1.45",
+       "share": 0.14
+      }
+     ]
+    },
+    "en": {
+     "rarity": "Rare",
+     "abilities": [
+      "25% chance of a critical shot: 50% more damage."
+     ],
+     "facts": [
+      [
+       "Energy",
+       "2"
+      ],
+      [
+       "Arrives in",
+       "0.25 s"
+      ],
+      [
+       "Armor",
+       "2"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Health",
+       "text": "225",
+       "share": 0.18
+      },
+      {
+       "name": "Damage/s",
+       "text": "40",
+       "share": 0.1
+      },
+      {
+       "name": "Range",
+       "text": "4",
+       "share": 0.5
+      },
+      {
+       "name": "Speed",
+       "text": "1.45",
+       "share": 0.14
+      }
+     ]
+    }
+   }
+  },
+  {
+   "art": "WEB_3",
+   "fleet": "WEB",
+   "name": "Nanocore",
+   "rarity": 2,
+   "text": {
+    "es": {
+     "rarity": "Épica",
+     "abilities": [
+      "No tiene armas.",
+      "Aumenta en 1 tu límite de energía mientras esté en el campo.",
+      "Puedes desplegar cartas a su alrededor, en un radio de 8."
+     ],
+     "facts": [
+      [
+       "Energía",
+       "4"
+      ],
+      [
+       "Llega en",
+       "1 s"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Vida",
+       "text": "250",
+       "share": 0.2
+      },
+      {
+       "name": "Velocidad",
+       "text": "0.5",
+       "share": 0.05
+      }
+     ]
+    },
+    "en": {
+     "rarity": "Epic",
+     "abilities": [
+      "Has no weapons.",
+      "Raises your energy limit by 1 while it is on the field.",
+      "You can deploy cards around it, in a radius of 8."
+     ],
+     "facts": [
+      [
+       "Energy",
+       "4"
+      ],
+      [
+       "Arrives in",
+       "1 s"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Health",
+       "text": "250",
+       "share": 0.2
+      },
+      {
+       "name": "Speed",
+       "text": "0.5",
+       "share": 0.05
+      }
+     ]
+    }
+   }
+  },
+  {
+   "art": "WEB_4",
+   "fleet": "WEB",
+   "name": "Buran",
+   "rarity": 1,
+   "text": {
+    "es": {
+     "rarity": "Rara",
+     "abilities": [
+      "Lanza 2 disparos a la vez."
+     ],
+     "facts": [
+      [
+       "Energía",
+       "2"
+      ],
+      [
+       "Llega en",
+       "0.25 s"
+      ],
+      [
+       "Blindaje",
+       "1"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Vida",
+       "text": "90",
+       "share": 0.07
+      },
+      {
+       "name": "Daño/s",
+       "text": "24",
+       "share": 0.06
+      },
+      {
+       "name": "Alcance",
+       "text": "2.75",
+       "share": 0.34
+      },
+      {
+       "name": "Velocidad",
+       "text": "1.25",
+       "share": 0.13
+      }
+     ]
+    },
+    "en": {
+     "rarity": "Rare",
+     "abilities": [
+      "Fires 2 shots at a time."
+     ],
+     "facts": [
+      [
+       "Energy",
+       "2"
+      ],
+      [
+       "Arrives in",
+       "0.25 s"
+      ],
+      [
+       "Armor",
+       "1"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Health",
+       "text": "90",
+       "share": 0.07
+      },
+      {
+       "name": "Damage/s",
+       "text": "24",
+       "share": 0.06
+      },
+      {
+       "name": "Range",
+       "text": "2.75",
+       "share": 0.34
+      },
+      {
+       "name": "Speed",
+       "text": "1.25",
+       "share": 0.13
+      }
+     ]
+    }
+   }
+  },
+  {
+   "art": "WEB_5",
+   "fleet": "WEB",
+   "name": "CR4",
+   "rarity": 1,
+   "text": {
+    "es": {
+     "rarity": "Rara",
+     "abilities": [
+      "Sus disparos estallan en un radio de 0.4.",
+      "Puedes desplegar cartas a su alrededor, en un radio de 4."
+     ],
+     "facts": [
+      [
+       "Energía",
+       "2"
+      ],
+      [
+       "Llega en",
+       "0.25 s"
+      ],
+      [
+       "Blindaje",
+       "4"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Vida",
+       "text": "280",
+       "share": 0.22
+      },
+      {
+       "name": "Daño/s",
+       "text": "24",
+       "share": 0.06
+      },
+      {
+       "name": "Alcance",
+       "text": "6",
+       "share": 0.75
+      },
+      {
+       "name": "Velocidad",
+       "text": "1.1",
+       "share": 0.11
+      }
+     ]
+    },
+    "en": {
+     "rarity": "Rare",
+     "abilities": [
+      "Its shots burst in a radius of 0.4.",
+      "You can deploy cards around it, in a radius of 4."
+     ],
+     "facts": [
+      [
+       "Energy",
+       "2"
+      ],
+      [
+       "Arrives in",
+       "0.25 s"
+      ],
+      [
+       "Armor",
+       "4"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Health",
+       "text": "280",
+       "share": 0.22
+      },
+      {
+       "name": "Damage/s",
+       "text": "24",
+       "share": 0.06
+      },
+      {
+       "name": "Range",
+       "text": "6",
+       "share": 0.75
+      },
+      {
+       "name": "Speed",
+       "text": "1.1",
+       "share": 0.11
+      }
+     ]
+    }
+   }
+  },
+  {
+   "art": "WEB_6",
+   "fleet": "WEB",
+   "name": "Xenopulse",
+   "rarity": 1,
+   "text": {
+    "es": {
+     "rarity": "Rara",
+     "abilities": [
+      "Lanza 2 disparos a la vez.",
+      "25% de probabilidad de disparo crítico: 50% más de daño."
+     ],
+     "facts": [
+      [
+       "Energía",
+       "2"
+      ],
+      [
+       "Llega en",
+       "0.5 s"
+      ],
+      [
+       "Blindaje",
+       "2"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Vida",
+       "text": "160",
+       "share": 0.13
+      },
+      {
+       "name": "Daño/s",
+       "text": "32",
+       "share": 0.08
+      },
+      {
+       "name": "Alcance",
+       "text": "4",
+       "share": 0.5
+      },
+      {
+       "name": "Velocidad",
+       "text": "1.2",
+       "share": 0.12
+      }
+     ]
+    },
+    "en": {
+     "rarity": "Rare",
+     "abilities": [
+      "Fires 2 shots at a time.",
+      "25% chance of a critical shot: 50% more damage."
+     ],
+     "facts": [
+      [
+       "Energy",
+       "2"
+      ],
+      [
+       "Arrives in",
+       "0.5 s"
+      ],
+      [
+       "Armor",
+       "2"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Health",
+       "text": "160",
+       "share": 0.13
+      },
+      {
+       "name": "Damage/s",
+       "text": "32",
+       "share": 0.08
+      },
+      {
+       "name": "Range",
+       "text": "4",
+       "share": 0.5
+      },
+      {
+       "name": "Speed",
+       "text": "1.2",
+       "share": 0.12
+      }
+     ]
+    }
+   }
+  },
+  {
+   "art": "WEB_7",
+   "fleet": "WEB",
+   "name": "Wingflare",
+   "rarity": 1,
+   "text": {
+    "es": {
+     "rarity": "Rara",
+     "abilities": [
+      "Lanza 3 disparos a la vez.",
+      "Uno de cada 3 disparos estalla en un radio de 1."
+     ],
+     "facts": [
+      [
+       "Energía",
+       "2"
+      ],
+      [
+       "Llega en",
+       "0.5 s"
+      ],
+      [
+       "Blindaje",
+       "2"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Vida",
+       "text": "225",
+       "share": 0.18
+      },
+      {
+       "name": "Daño/s",
+       "text": "180",
+       "share": 0.45
+      },
+      {
+       "name": "Alcance",
+       "text": "4",
+       "share": 0.5
+      },
+      {
+       "name": "Velocidad",
+       "text": "1.5",
+       "share": 0.15
+      }
+     ]
+    },
+    "en": {
+     "rarity": "Rare",
+     "abilities": [
+      "Fires 3 shots at a time.",
+      "One of every 3 shots bursts in a radius of 1."
+     ],
+     "facts": [
+      [
+       "Energy",
+       "2"
+      ],
+      [
+       "Arrives in",
+       "0.5 s"
+      ],
+      [
+       "Armor",
+       "2"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Health",
+       "text": "225",
+       "share": 0.18
+      },
+      {
+       "name": "Damage/s",
+       "text": "180",
+       "share": 0.45
+      },
+      {
+       "name": "Range",
+       "text": "4",
+       "share": 0.5
+      },
+      {
+       "name": "Speed",
+       "text": "1.5",
+       "share": 0.15
+      }
+     ]
+    }
+   }
+  },
+  {
+   "art": "WEB_8",
+   "fleet": "WEB",
+   "name": "Squid",
+   "rarity": 2,
+   "text": {
+    "es": {
+     "rarity": "Épica",
+     "abilities": [
+      "Lanza 2 disparos a la vez.",
+      "Puedes desplegar cartas a su alrededor, en un radio de 4."
+     ],
+     "facts": [
+      [
+       "Energía",
+       "3"
+      ],
+      [
+       "Llega en",
+       "0.5 s"
+      ],
+      [
+       "Blindaje",
+       "2"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Vida",
+       "text": "280",
+       "share": 0.22
+      },
+      {
+       "name": "Daño/s",
+       "text": "64",
+       "share": 0.16
+      },
+      {
+       "name": "Alcance",
+       "text": "5",
+       "share": 0.63
+      },
+      {
+       "name": "Velocidad",
+       "text": "0.85",
+       "share": 0.09
+      }
+     ]
+    },
+    "en": {
+     "rarity": "Epic",
+     "abilities": [
+      "Fires 2 shots at a time.",
+      "You can deploy cards around it, in a radius of 4."
+     ],
+     "facts": [
+      [
+       "Energy",
+       "3"
+      ],
+      [
+       "Arrives in",
+       "0.5 s"
+      ],
+      [
+       "Armor",
+       "2"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Health",
+       "text": "280",
+       "share": 0.22
+      },
+      {
+       "name": "Damage/s",
+       "text": "64",
+       "share": 0.16
+      },
+      {
+       "name": "Range",
+       "text": "5",
+       "share": 0.63
+      },
+      {
+       "name": "Speed",
+       "text": "0.85",
+       "share": 0.09
+      }
+     ]
+    }
+   }
+  },
+  {
+   "art": "WEB_9",
+   "fleet": "WEB",
+   "name": "Ragnarok",
+   "rarity": 1,
+   "text": {
+    "es": {
+     "rarity": "Rara",
+     "abilities": [
+      "Sus disparos estallan en un radio de 0.5."
+     ],
+     "facts": [
+      [
+       "Energía",
+       "3"
+      ],
+      [
+       "Llega en",
+       "0.45 s"
+      ],
+      [
+       "Blindaje",
+       "4"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Vida",
+       "text": "295",
+       "share": 0.24
+      },
+      {
+       "name": "Daño/s",
+       "text": "40",
+       "share": 0.1
+      },
+      {
+       "name": "Alcance",
+       "text": "5.45",
+       "share": 0.68
+      },
+      {
+       "name": "Velocidad",
+       "text": "1.1",
+       "share": 0.11
+      }
+     ]
+    },
+    "en": {
+     "rarity": "Rare",
+     "abilities": [
+      "Its shots burst in a radius of 0.5."
+     ],
+     "facts": [
+      [
+       "Energy",
+       "3"
+      ],
+      [
+       "Arrives in",
+       "0.45 s"
+      ],
+      [
+       "Armor",
+       "4"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Health",
+       "text": "295",
+       "share": 0.24
+      },
+      {
+       "name": "Damage/s",
+       "text": "40",
+       "share": 0.1
+      },
+      {
+       "name": "Range",
+       "text": "5.45",
+       "share": 0.68
+      },
+      {
+       "name": "Speed",
+       "text": "1.1",
+       "share": 0.11
+      }
+     ]
+    }
+   }
+  },
+  {
+   "art": "WEB_10",
+   "fleet": "WEB",
+   "name": "Orion",
+   "rarity": 1,
+   "text": {
+    "es": {
+     "rarity": "Rara",
+     "abilities": [
+      "Lanza 2 disparos a la vez."
+     ],
+     "facts": [
+      [
+       "Energía",
+       "7"
+      ],
+      [
+       "Llega en",
+       "0.5 s"
+      ],
+      [
+       "Blindaje",
+       "2"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Vida",
+       "text": "240",
+       "share": 0.19
+      },
+      {
+       "name": "Daño/s",
+       "text": "16",
+       "share": 0.04
+      },
+      {
+       "name": "Alcance",
+       "text": "6",
+       "share": 0.75
+      },
+      {
+       "name": "Velocidad",
+       "text": "2",
+       "share": 0.2
+      }
+     ]
+    },
+    "en": {
+     "rarity": "Rare",
+     "abilities": [
+      "Fires 2 shots at a time."
+     ],
+     "facts": [
+      [
+       "Energy",
+       "7"
+      ],
+      [
+       "Arrives in",
+       "0.5 s"
+      ],
+      [
+       "Armor",
+       "2"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Health",
+       "text": "240",
+       "share": 0.19
+      },
+      {
+       "name": "Damage/s",
+       "text": "16",
+       "share": 0.04
+      },
+      {
+       "name": "Range",
+       "text": "6",
+       "share": 0.75
+      },
+      {
+       "name": "Speed",
+       "text": "2",
+       "share": 0.2
+      }
+     ]
+    }
+   }
+  },
+  {
+   "art": "WEB_11",
+   "fleet": "WEB",
+   "name": "Equinox",
+   "rarity": 1,
+   "text": {
+    "es": {
+     "rarity": "Rara",
+     "abilities": [
+      "Sin habilidades especiales."
+     ],
+     "facts": [
+      [
+       "Energía",
+       "1"
+      ],
+      [
+       "Llega en",
+       "0.5 s"
+      ],
+      [
+       "Blindaje",
+       "1"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Vida",
+       "text": "180",
+       "share": 0.14
+      },
+      {
+       "name": "Daño/s",
+       "text": "24",
+       "share": 0.06
+      },
+      {
+       "name": "Alcance",
+       "text": "5",
+       "share": 0.63
+      },
+      {
+       "name": "Velocidad",
+       "text": "1.2",
+       "share": 0.12
+      }
+     ]
+    },
+    "en": {
+     "rarity": "Rare",
+     "abilities": [
+      "No special abilities."
+     ],
+     "facts": [
+      [
+       "Energy",
+       "1"
+      ],
+      [
+       "Arrives in",
+       "0.5 s"
+      ],
+      [
+       "Armor",
+       "1"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Health",
+       "text": "180",
+       "share": 0.14
+      },
+      {
+       "name": "Damage/s",
+       "text": "24",
+       "share": 0.06
+      },
+      {
+       "name": "Range",
+       "text": "5",
+       "share": 0.63
+      },
+      {
+       "name": "Speed",
+       "text": "1.2",
+       "share": 0.12
+      }
+     ]
+    }
+   }
+  },
+  {
+   "art": "WEB_12",
+   "fleet": "WEB",
+   "name": "Dinosurge",
+   "rarity": 2,
+   "text": {
+    "es": {
+     "rarity": "Épica",
+     "abilities": [
+      "Sus disparos estallan en un radio de 0.2.",
+      "Roba vida: se repara con el 50% del daño de sus disparos.",
+      "Pega más fuerte mientras más dañada está: hasta +20 por disparo.",
+      "Embiste a su objetivo una y otra vez: 20 de daño que ignora el blindaje."
+     ],
+     "facts": [
+      [
+       "Energía",
+       "4"
+      ],
+      [
+       "Llega en",
+       "0.5 s"
+      ],
+      [
+       "Blindaje",
+       "8"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Vida",
+       "text": "420",
+       "share": 0.34
+      },
+      {
+       "name": "Daño/s",
+       "text": "80",
+       "share": 0.2
+      },
+      {
+       "name": "Alcance",
+       "text": "1.1",
+       "share": 0.14
+      },
+      {
+       "name": "Velocidad",
+       "text": "2",
+       "share": 0.2
+      }
+     ]
+    },
+    "en": {
+     "rarity": "Epic",
+     "abilities": [
+      "Its shots burst in a radius of 0.2.",
+      "Steals life: repairs itself for 50% of the damage of its shots.",
+      "Hits harder the more damaged it is: up to +20 per shot.",
+      "Rams its target again and again: 20 damage that ignores armor."
+     ],
+     "facts": [
+      [
+       "Energy",
+       "4"
+      ],
+      [
+       "Arrives in",
+       "0.5 s"
+      ],
+      [
+       "Armor",
+       "8"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Health",
+       "text": "420",
+       "share": 0.34
+      },
+      {
+       "name": "Damage/s",
+       "text": "80",
+       "share": 0.2
+      },
+      {
+       "name": "Range",
+       "text": "1.1",
+       "share": 0.14
+      },
+      {
+       "name": "Speed",
+       "text": "2",
+       "share": 0.2
+      }
+     ]
+    }
+   }
+  },
+  {
+   "art": "WEB_13",
+   "fleet": "WEB",
+   "name": "CR6",
+   "rarity": 3,
+   "text": {
+    "es": {
+     "rarity": "Legendaria",
+     "abilities": [
+      "Lanza 2 disparos a la vez.",
+      "Uno de cada 2 disparos estalla en un radio de 1.5.",
+      "Embiste a su objetivo una y otra vez: 20 de daño que ignora el blindaje.",
+      "Puedes desplegar cartas a su alrededor, en un radio de 4."
+     ],
+     "facts": [
+      [
+       "Energía",
+       "9"
+      ],
+      [
+       "Llega en",
+       "0.1 s"
+      ],
+      [
+       "Blindaje",
+       "8"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Vida",
+       "text": "1,250",
+       "share": 1
+      },
+      {
+       "name": "Daño/s",
+       "text": "400",
+       "share": 1
+      },
+      {
+       "name": "Alcance",
+       "text": "1.1",
+       "share": 0.14
+      },
+      {
+       "name": "Velocidad",
+       "text": "1.5",
+       "share": 0.15
+      }
+     ]
+    },
+    "en": {
+     "rarity": "Legendary",
+     "abilities": [
+      "Fires 2 shots at a time.",
+      "One of every 2 shots bursts in a radius of 1.5.",
+      "Rams its target again and again: 20 damage that ignores armor.",
+      "You can deploy cards around it, in a radius of 4."
+     ],
+     "facts": [
+      [
+       "Energy",
+       "9"
+      ],
+      [
+       "Arrives in",
+       "0.1 s"
+      ],
+      [
+       "Armor",
+       "8"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Health",
+       "text": "1,250",
+       "share": 1
+      },
+      {
+       "name": "Damage/s",
+       "text": "400",
+       "share": 1
+      },
+      {
+       "name": "Range",
+       "text": "1.1",
+       "share": 0.14
+      },
+      {
+       "name": "Speed",
+       "text": "1.5",
+       "share": 0.15
+      }
+     ]
+    }
+   }
+  },
+  {
+   "art": "WEB_14",
+   "fleet": "WEB",
+   "name": "Akash",
+   "rarity": 1,
+   "text": {
+    "es": {
+     "rarity": "Rara",
+     "abilities": [
+      "Lanza 2 disparos a la vez.",
+      "Roba vida: se repara con el 100% del daño de sus disparos.",
+      "Pega más fuerte mientras más dañada está: hasta +9 por disparo."
+     ],
+     "facts": [
+      [
+       "Energía",
+       "3"
+      ],
+      [
+       "Llega en",
+       "0.5 s"
+      ],
+      [
+       "Blindaje",
+       "3"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Vida",
+       "text": "320",
+       "share": 0.26
+      },
+      {
+       "name": "Daño/s",
+       "text": "72",
+       "share": 0.18
+      },
+      {
+       "name": "Alcance",
+       "text": "6",
+       "share": 0.75
+      },
+      {
+       "name": "Velocidad",
+       "text": "2",
+       "share": 0.2
+      }
+     ]
+    },
+    "en": {
+     "rarity": "Rare",
+     "abilities": [
+      "Fires 2 shots at a time.",
+      "Steals life: repairs itself for 100% of the damage of its shots.",
+      "Hits harder the more damaged it is: up to +9 per shot."
+     ],
+     "facts": [
+      [
+       "Energy",
+       "3"
+      ],
+      [
+       "Arrives in",
+       "0.5 s"
+      ],
+      [
+       "Armor",
+       "3"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Health",
+       "text": "320",
+       "share": 0.26
+      },
+      {
+       "name": "Damage/s",
+       "text": "72",
+       "share": 0.18
+      },
+      {
+       "name": "Range",
+       "text": "6",
+       "share": 0.75
+      },
+      {
+       "name": "Speed",
+       "text": "2",
+       "share": 0.2
+      }
+     ]
+    }
+   }
+  },
+  {
+   "art": "WEB_15",
+   "fleet": "WEB",
+   "name": "CR5",
+   "rarity": 1,
+   "text": {
+    "es": {
+     "rarity": "Rara",
+     "abilities": [
+      "Lanza 2 disparos a la vez.",
+      "Pega más fuerte mientras más dañada está: hasta +12 por disparo."
+     ],
+     "facts": [
+      [
+       "Energía",
+       "2"
+      ],
+      [
+       "Llega en",
+       "0.5 s"
+      ],
+      [
+       "Blindaje",
+       "6"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Vida",
+       "text": "260",
+       "share": 0.21
+      },
+      {
+       "name": "Daño/s",
+       "text": "24",
+       "share": 0.06
+      },
+      {
+       "name": "Alcance",
+       "text": "3.25",
+       "share": 0.41
+      },
+      {
+       "name": "Velocidad",
+       "text": "1.2",
+       "share": 0.12
+      }
+     ]
+    },
+    "en": {
+     "rarity": "Rare",
+     "abilities": [
+      "Fires 2 shots at a time.",
+      "Hits harder the more damaged it is: up to +12 per shot."
+     ],
+     "facts": [
+      [
+       "Energy",
+       "2"
+      ],
+      [
+       "Arrives in",
+       "0.5 s"
+      ],
+      [
+       "Armor",
+       "6"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Health",
+       "text": "260",
+       "share": 0.21
+      },
+      {
+       "name": "Damage/s",
+       "text": "24",
+       "share": 0.06
+      },
+      {
+       "name": "Range",
+       "text": "3.25",
+       "share": 0.41
+      },
+      {
+       "name": "Speed",
+       "text": "1.2",
+       "share": 0.12
+      }
+     ]
+    }
+   }
+  },
+  {
+   "art": "WEB_16",
+   "fleet": "WEB",
+   "name": "Arthron",
+   "rarity": 0,
+   "text": {
+    "es": {
+     "rarity": "Básica",
+     "abilities": [
+      "Se repara sola: 50 de vida por segundo.",
+      "Puedes desplegar cartas a su alrededor, en un radio de 6."
+     ],
+     "facts": [
+      [
+       "Energía",
+       "2"
+      ],
+      [
+       "Llega en",
+       "0.5 s"
+      ],
+      [
+       "Blindaje",
+       "1"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Vida",
+       "text": "160",
+       "share": 0.13
+      },
+      {
+       "name": "Daño/s",
+       "text": "12",
+       "share": 0.03
+      },
+      {
+       "name": "Alcance",
+       "text": "2",
+       "share": 0.25
+      },
+      {
+       "name": "Velocidad",
+       "text": "1.5",
+       "share": 0.15
+      }
+     ]
+    },
+    "en": {
+     "rarity": "Basic",
+     "abilities": [
+      "Repairs itself: 50 health per second.",
+      "You can deploy cards around it, in a radius of 6."
+     ],
+     "facts": [
+      [
+       "Energy",
+       "2"
+      ],
+      [
+       "Arrives in",
+       "0.5 s"
+      ],
+      [
+       "Armor",
+       "1"
+      ]
+     ],
+     "stats": [
+      {
+       "name": "Health",
+       "text": "160",
+       "share": 0.13
+      },
+      {
+       "name": "Damage/s",
+       "text": "12",
+       "share": 0.03
+      },
+      {
+       "name": "Range",
+       "text": "2",
+       "share": 0.25
+      },
+      {
+       "name": "Speed",
+       "text": "1.5",
+       "share": 0.15
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "leagues": [
+  {
+   "from": 0,
+   "to": 900,
+   "name": {
+    "es": "Minero de asteroides",
+    "en": "Asteroid Miner"
+   }
+  },
+  {
+   "from": 900,
+   "to": 1000,
+   "name": {
+    "es": "Cazador de cometas I",
+    "en": "Comet Chaser I"
+   }
+  },
+  {
+   "from": 1000,
+   "to": 1100,
+   "name": {
+    "es": "Cazador de cometas II",
+    "en": "Comet Chaser II"
+   }
+  },
+  {
+   "from": 1100,
+   "to": 1200,
+   "name": {
+    "es": "Cazador de cometas III",
+    "en": "Comet Chaser III"
+   }
+  },
+  {
+   "from": 1200,
+   "to": 1350,
+   "name": {
+    "es": "Pionero estelar",
+    "en": "Stardust Pioneer"
+   }
+  },
+  {
+   "from": 1350,
+   "to": 1500,
+   "name": {
+    "es": "Chispa cósmica",
+    "en": "Cosmic Spark"
+   }
+  },
+  {
+   "from": 1500,
+   "to": 1700,
+   "name": {
+    "es": "Viajero nova I",
+    "en": "Nova Traveler I"
+   }
+  },
+  {
+   "from": 1700,
+   "to": null,
+   "name": {
+    "es": "Viajero nova II",
+    "en": "Nova Traveler II"
+   }
+  }
+ ]
+}

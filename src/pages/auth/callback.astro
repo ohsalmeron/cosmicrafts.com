@@ -48,8 +48,7 @@ import Header from '../../components/Header.astro';
 </Layout>
 
 <script>
-    import { wouAuth } from '@worldofunreal/id';
-    wouAuth.setDefaultContext('cosmicrafts');
+    import { wouAuth } from '../../site/wouid';
 
     const params = new URLSearchParams(window.location.search);
     const code = params.get('code') || '';

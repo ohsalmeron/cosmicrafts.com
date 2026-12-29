@@ -1,0 +1,201 @@
+---
+// The landing, cloned from Shackles of War (see LICENSE next to this file). One page for each language: src/pages/index.astro and es/index.astro.
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Language from './Language.astro';
+import Ships from './Ships.astro';
+import Leagues from './Leagues.astro';
+import game from '../data/game.json';
+import { COMMANDERS, FLEETS, TEXT, home, type Locale } from './text';
+import './landing.css';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props, t = TEXT[locale], site = 'https://cosmicrafts.com', url = site + home(locale), art = '/assets/site/art';
+const facts = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', '@id': `${site}/#organization`, name: 'World of Unreal', url: 'https://worldofunreal.com/' },
+    { '@type': 'WebSite', '@id': `${site}/#website`, url: `${site}/`, name: 'Cosmicrafts', inLanguage: ['en', 'es'], publisher: { '@id': `${site}/#organization` } },
+    {
+      '@type': 'VideoGame', '@id': `${site}/#game`, name: 'Cosmicrafts', url, description: t.description, image: `${site}${art}/share.jpg`, inLanguage: ['en', 'es'],
+      genre: ['Real-time strategy', 'Card game'], gamePlatform: 'Web browser', applicationCategory: 'Game', operatingSystem: 'Any', playMode: ['SinglePlayer', 'MultiPlayer'],
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@id': `${site}/#organization` },
+    },
+    { '@type': 'FAQPage', '@id': `${url}#faq`, mainEntity: t.faq.list.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) },
+  ],
+};
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    {locale === 'en' && (
+      <script is:inline>
+        // Whoever reads Spanish, or chose it before, starts in Spanish.
+        try {
+          const chosen = localStorage.getItem('cc-lang');
+          if (chosen ? chosen === 'es' : navigator.language.toLowerCase().startsWith('es')) location.replace('/es/' + location.search + location.hash);
+        } catch { /* stays in English */ }
+      </script>
+    )}
+    <title>{t.title}</title>
+    <meta name="description" content={t.description} />
+    <meta name="theme-color" content="#05070f" />
+    <link rel="canonical" href={url} />
+    <link rel="alternate" hreflang="en" href={`${site}/`} />
+    <link rel="alternate" hreflang="es" href={`${site}/es/`} />
+    <link rel="alternate" hreflang="x-default" href={`${site}/`} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/assets/site/fonts/Orbitron-Bold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/site/fonts/Rajdhani-Medium.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Cosmicrafts" />
+    <meta property="og:title" content={t.title} />
+    <meta property="og:description" content={t.description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={`${site}${art}/share.jpg`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(facts)} />
+  </head>
+  <body>
+    <Header locale={locale}>
+      <Language slot="language" locale={locale} />
+      <Language slot="language-mobile" locale={locale} />
+    </Header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-media" aria-hidden="true">
+          <picture class="hero-still"><source media="(max-width: 700px)" srcset={`${art}/hero-tall.webp`} /><img src={`${art}/hero.webp`} alt="" fetchpriority="high" width="2200" height="1233" /></picture>
+        </div>
+        <div class="wrap">
+          <div class="hero-copy">
+            <h1><span>{t.hero.a}</span> <em>{t.hero.b}</em></h1>
+            <p class="hero-lede">{t.hero.lede}</p>
+            <div class="hero-actions">
+              <a class="button button-orange" href="/play/">{t.play}</a>
+              <a class="hero-link" href="#game">{t.hero.more}</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="landing-section steps" id="game">
+        <div class="wrap">
+          <header class="section-head">
+            <p class="eyebrow">{t.steps.eyebrow}</p>
+            <h2><span>{t.steps.a}</span> <em>{t.steps.b}</em></h2>
+            <p>{t.steps.text}</p>
+          </header>
+          <ol class="step-list">
+            {t.steps.list.map((step) => (
+              <li class="step">
+                <picture class="chapter-art"><source media="(max-width: 700px)" srcset={`${art}/step-${step.art}-tall.webp`} /><img src={`${art}/step-${step.art}.webp`} alt="" loading="lazy" decoding="async" width="1456" height="816" /></picture>
+                <div class="chapter-copy">
+                  <div class="chapter-heading"><h3>{step.title}</h3><p>{step.text}</p></div>
+                  <figure class="chapter-proof">
+                    <figcaption class="chapter-proof-bar">
+                      <span class="chapter-proof-live">{t.steps.inGame}</span>
+                      <span class="chapter-proof-modes" aria-hidden="true"><span class="chapter-mode-pill chapter-mode-pill--wide">16:9</span><span class="chapter-mode-pill chapter-mode-pill--tall">9:16</span></span>
+                    </figcaption>
+                    <div class="chapter-screens">
+                      <div class="chapter-screen chapter-screen--wide"><img src={`/assets/site/game/${step.art}-wide-${locale}.webp`} width="1280" height="720" alt={step.title} loading="lazy" decoding="async" /></div>
+                      <div class="chapter-screen chapter-screen--tall"><img src={`/assets/site/game/${step.art}-tall-${locale}.webp`} width="608" height="1081" alt="" loading="lazy" decoding="async" /></div>
+                    </div>
+                  </figure>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section class="landing-section factions" id="factions">
+        <div class="wrap">
+          <header class="section-head">
+            <p class="eyebrow">{t.factions.eyebrow}</p>
+            <h2><span>{t.factions.a}</span> <em>{t.factions.b}</em></h2>
+            <p>{t.factions.text}</p>
+          </header>
+          <div class="faction-list">
+            {FLEETS.map((fleet) => {
+              const about = t.factions.list[fleet], ships = game.ships.filter((s) => s.fleet === fleet);
+              return (
+                <article class="faction" data-fleet={fleet}>
+                  <picture class="faction-art" aria-hidden="true"><img src={`${art}/fleet-${fleet}-tall.webp`} alt="" loading="lazy" decoding="async" width="525" height="816" /></picture>
+                  <div class="faction-copy">
+                    <p class="faction-motto">{about.motto}</p>
+                    <h3>{about.name}</h3>
+                    <p>{about.text}</p>
+                    <a class="hero-link" href="#ships" data-fleet-link={ships[0]!.art}>{t.factions.ships(ships.length)}</a>
+                  </div>
+                  <div class="faction-commanders" role="group" aria-label={t.factions.commanders}>
+                    {COMMANDERS[fleet].map(([id, name]) => (
+                      <figure><img src={`/assets/site/commanders/${id}.webp`} alt={name} loading="lazy" decoding="async" width="480" height="810" /><figcaption>{name}</figcaption></figure>
+                    ))}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section class="landing-section ships" id="ships">
+        <div class="wrap">
+          <header class="section-head">
+            <p class="eyebrow">{t.ships.eyebrow}</p>
+            <h2><span>{t.ships.a}</span> <em>{t.ships.b}</em></h2>
+            <p>{t.ships.text(game.ships.length)}</p>
+          </header>
+          <Ships locale={locale} />
+        </div>
+      </section>
+
+      <section class="landing-section ranked-leagues" id="ranked">
+        <div class="wrap">
+          <header class="section-head">
+            <p class="eyebrow">{t.ranked.eyebrow}</p>
+            <h2><span>{t.ranked.a}</span> <em>{t.ranked.b}</em></h2>
+            <p>{t.ranked.text}</p>
+          </header>
+          <Leagues locale={locale} />
+        </div>
+      </section>
+
+      <section class="landing-section closing" id="play">
+        <picture class="closing-art" aria-hidden="true"><source media="(max-width: 700px)" srcset={`${art}/closing-tall.webp`} /><img src={`${art}/closing.webp`} alt="" loading="lazy" decoding="async" width="2200" height="1233" /></picture>
+        <div class="wrap">
+          <p class="eyebrow">{t.closing.eyebrow}</p>
+          <h2><span>{t.closing.a}</span> <em>{t.closing.b}</em></h2>
+          <p>{t.closing.text}</p>
+          <a class="button button-orange" href="/play/">{t.playNow}</a>
+        </div>
+      </section>
+
+      <section class="landing-section faq" id="faq">
+        <div class="wrap">
+          <header class="section-head">
+            <p class="eyebrow">{t.faq.eyebrow}</p>
+            <h2><span>{t.faq.a}</span> <em>{t.faq.b}</em></h2>
+            <p>{t.faq.text}</p>
+          </header>
+          <div class="faq-list">
+            {t.faq.list.map(([question, answer], i) => <details class="faq-item" name="faq" open={!i}><summary>{question}</summary><p>{answer}</p></details>)}
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <Footer locale={locale} />
+    <script>import './landing';</script>
+  </body>
+</html>
+
+<style is:global>
+  @import "tailwindcss"; /* only the sign-in window uses it, and landing.css wins over it */
+</style>

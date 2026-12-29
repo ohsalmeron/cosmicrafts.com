@@ -1,0 +1,54 @@
+---
+// The explorer of ships. Everything about each one is already on the page, in its button of the list; landing.ts shows the chosen one.
+import game from '../data/game.json';
+import { TEXT, type Locale } from './text';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props, t = TEXT[locale].ships, factions = TEXT[locale].factions.list;
+const ships = game.ships.map(({ text, rarity: tier, ...ship }) => ({ ...ship, tier, ...text[locale], faction: factions[ship.fleet as keyof typeof factions].name }));
+const first = ships[0]!;
+---
+
+<div class="ship-layout">
+  <div class="ship-stage">
+    <div class="showcase" data-ship-detail data-rarity={first.tier}>
+      <div class="showcase-art" data-detail-art>
+        <span class="art-unavailable">{t.missing}</span>
+        <picture><source media="(max-width: 960px)" srcset={`/assets/site/ships/${first.art}_mobile.webp`} data-detail-image-mobile /><img data-detail-image src={`/assets/site/ships/${first.art}_desktop.webp`} alt={first.name} loading="lazy" decoding="async" width="1280" height="720" /></picture>
+        <div class="ship-controls">
+          <button class="ship-arrow ship-arrow--prev" type="button" data-ship-step="-1" aria-label={t.prev}><svg class="ship-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 19 8 12 15 5" /></svg></button>
+          <button class="ship-arrow ship-arrow--next" type="button" data-ship-step="1" aria-label={t.next}><svg class="ship-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 5 16 12 9 19" /></svg></button>
+        </div>
+      </div>
+      <div class="showcase-copy" aria-live="polite">
+        <div class="showcase-identity">
+          <p class="eyebrow" data-detail-faction>{first.faction}</p>
+          <h3 data-detail-name>{first.name}</h3>
+          <p class="showcase-rarity"><i class="gem" aria-hidden="true"></i><span data-detail-rarity>{first.rarity}</span></p>
+          <dl class="showcase-facts" data-detail-facts></dl>
+        </div>
+        <div class="showcase-trait">
+          <dl class="showcase-stats" data-detail-stats></dl>
+          <p class="showcase-label">{t.abilities}</p>
+          <ul class="showcase-abilities" data-detail-abilities></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ship-browser-home" data-ship-browser-home>
+    <div class="ship-browser" data-ship-browser>
+      <div class="ship-browser-heading"><h3>{t.list}</h3><span data-roster-count aria-live="polite"></span></div>
+      <label class="ship-search"><span>{t.search}</span><input type="search" data-ship-search placeholder={t.placeholder} autocomplete="off" aria-controls="ship-roster" /></label>
+      <div class="roster-scroll" data-roster-scroll>
+        <div class="roster" id="ship-roster" data-ships-grid>
+          {ships.map((ship, i) => (
+            <button class:list={['roster-card', { 'is-active': !i }]} type="button" aria-pressed={String(!i)} data-ship={JSON.stringify(ship)}>
+              <img src={`/assets/site/icons/${ship.art}.webp`} alt="" width="128" height="128" loading="lazy" decoding="async" /><span>{ship.name}</span>
+            </button>
+          ))}
+        </div>
+        <div class="roster-empty" data-roster-empty hidden><p>{t.none}</p><button class="hero-link" type="button" data-clear-search>{t.clear}</button></div>
+      </div>
+    </div>
+  </div>
+</div>

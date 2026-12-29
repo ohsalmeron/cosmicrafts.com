@@ -6,6 +6,8 @@ export async function GET() {
   const docs = await getCollection('docs');
   const urls = [
     '/',
+    '/es/',
+    '/games/',
     '/governance/',
     '/profile/',
     '/privacy/',

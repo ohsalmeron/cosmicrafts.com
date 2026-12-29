@@ -163,8 +163,7 @@ import Panel from '../components/Panel.astro';
 </Layout>
 
 <script>
-  import { wouAuth, type PlayerAccount } from '@worldofunreal/id';
-  wouAuth.setDefaultContext('cosmicrafts');
+  import { wouAuth, type PlayerAccount } from '../site/wouid';
 
   const loadingEl = document.getElementById('profile-loading');
   const guestEl = document.getElementById('profile-guest');

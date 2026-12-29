@@ -1,0 +1,58 @@
+---
+import game from '../data/game.json';
+import { TEXT, type Locale } from './text';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props, t = TEXT[locale].ranked;
+/** Colours of each league, taken from its emblem: main, accent, glow, background from and to, text. */
+const COLORS = [
+  ['#ffa94d', '#c98a5a', '#b8561c', '#1f120a', '#5a2c10', '#ffe6cc'], ['#b79bff', '#ff8f5a', '#7446e0', '#0f0b26', '#3a1f6e', '#eee6ff'],
+  ['#ffb04a', '#5aa8ff', '#e0661a', '#160f1c', '#5c2a14', '#ffeacf'], ['#7cc4ff', '#ff6a6a', '#2a78e0', '#081226', '#16407c', '#e2f1ff'],
+  ['#d08bff', '#6ad4ff', '#9a3ae0', '#180a2a', '#4a1a78', '#f6e8ff'], ['#c79bff', '#4ab4ff', '#6a4ae8', '#0f0c2c', '#3a2a86', '#efe8ff'],
+  ['#8fb4ff', '#e07aff', '#3f5cff', '#0a0e2c', '#28308c', '#e6ecff'], ['#4ff0e6', '#b48aff', '#14b8c4', '#041a22', '#0c5560', '#dcfffb'],
+];
+const NAMES = ['primary', 'accent', 'glow', 'bg-1', 'bg-2', 'ink'], TOP = 1800;
+const format = (n: number) => n.toLocaleString(locale === 'es' ? 'es-MX' : 'en-US');
+const leagues = game.leagues.map(({ from, to, name }, i) => ({
+  name: name[locale], lore: t.lore[i]!, art: `/assets/site/leagues/${i + 1}.webp`, style: COLORS[i]!.map((c, k) => `--league-${NAMES[k]}: ${c}`).join('; '),
+  range: `${to === null ? `${format(from)}+` : `${format(from)} – ${format(to - 1)}`} ${t.points}`, fill: Math.min(1, (to ?? TOP) / TOP),
+}));
+const last = leagues.length - 1, top = leagues[last]!;
+---
+
+<div class="ranked-showcase">
+  <article class="ranked-stage" data-ranked-stage style={top.style}>
+    <div class="ranked-stage-pattern" aria-hidden="true"></div>
+    <div class="ranked-stage-emblem-wrap">
+      <div class="ranked-stage-glow" aria-hidden="true"></div>
+      <img class="ranked-stage-badge" data-ranked-badge src={top.art} alt="" width="256" height="256" loading="lazy" />
+    </div>
+    <div class="ranked-stage-copy">
+      <div class="ranked-stage-meta">
+        <span class="ranked-stage-points" data-ranked-range>{top.range}</span>
+        <span class="ranked-stage-rule">{t.rule}</span>
+        <span class="ranked-stage-counter" data-ranked-counter aria-hidden="true">{last + 1} / {last + 1}</span>
+      </div>
+      <h3 class="ranked-stage-title" data-ranked-title>{top.name}</h3>
+      <p class="ranked-stage-lore" data-ranked-lore>{top.lore}</p>
+      <div class="ranked-stage-progress" aria-hidden="true">
+        <div class="ranked-stage-track"><i data-ranked-fill></i></div>
+        <div class="ranked-stage-scale"><span>0</span><span>{format(TOP / 2)}</span><span>{format(TOP)}</span></div>
+      </div>
+      <div class="ranked-stage-actions"><a class="button ranked-stage-cta" href="/play/">{t.cta}</a></div>
+    </div>
+  </article>
+  <div class="ranked-carousel">
+    <button type="button" class="ranked-nav-btn ranked-nav-btn--prev" data-ranked-step="-1" aria-label={t.prev}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6" /></svg></button>
+    <div class="ranked-rail" role="tablist" aria-label={t.all} data-ranked-rail>
+      {leagues.map((league, i) => (
+        <button type="button" class:list={['ranked-rail-btn', { 'is-active': i === last }]} role="tab" aria-selected={String(i === last)} style={league.style} data-league={JSON.stringify(league)}>
+          <em class="ranked-rail-numeral" aria-hidden="true">{i + 1}</em>
+          <span class="ranked-rail-crest" aria-hidden="true"><img class="ranked-rail-sprite" src={league.art} alt="" width="128" height="128" loading="lazy" decoding="async" /></span>
+          <strong>{league.name}</strong>
+        </button>
+      ))}
+    </div>
+    <button type="button" class="ranked-nav-btn ranked-nav-btn--next" data-ranked-step="1" aria-label={t.next}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg></button>
+  </div>
+</div>

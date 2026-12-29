@@ -1,0 +1,14 @@
+---
+import { TEXT, home, type Locale } from './text';
+interface Props { locale: Locale }
+const { locale } = Astro.props, t = TEXT[locale];
+---
+<details class="site-language">
+  <summary aria-label={t.menu.language} title={t.name}>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="site-language-icon" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M11.5 3a17 17 0 0 0 0 18"/><path d="M12.5 3a17 17 0 0 1 0 18"/></svg>
+    <span class="site-language-label">{t.name}</span>
+  </summary>
+  <nav aria-label={t.menu.language}>
+    {(['es', 'en'] as const).map((l) => <a href={home(l)} hreflang={l} lang={l} data-site-language={l} aria-current={l === locale ? 'page' : undefined}>{TEXT[l].name}</a>)}
+  </nav>
+</details>

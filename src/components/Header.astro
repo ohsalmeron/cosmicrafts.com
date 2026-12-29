@@ -1,321 +1,126 @@
 ---
-import Panel from './Panel.astro';
+// The site's bar, cloned from Shackles of War (see src/site/LICENSE). The landing gives its language; the other pages follow the language selector.
 import AuthModal from './AuthModal.astro';
 import LanguageSelector from './LanguageSelector.astro';
+import { SOCIAL, TEXT, home, type Locale } from '../site/text';
+import '../site/chrome.css';
 
 interface Props {
-  /** Fixed overlay floating above full-screen heroes, like the original Vue header. */
+  /** Floating above pages that start behind it. */
   overlay?: boolean;
+  locale?: Locale;
 }
-const { overlay = false } = Astro.props;
+const { overlay = false, locale } = Astro.props;
+const { es, en } = TEXT, t = TEXT[locale ?? 'en'], root = home(locale ?? 'en');
+const links = [['factions', '#factions'], ['ships', '#ships'], ['ranked', '#ranked'], ['faq', '#faq'], ['games', '/games/']] as const;
+const both = (read: (x: typeof en) => string) => locale ? {} : { 'data-en': read(en), 'data-es': read(es) };
+const to = (path: string) => path.startsWith('#') ? { href: root + path, ...(locale ? {} : { 'data-hash': path }) } : { href: path };
 ---
 
-<header class={`flex justify-between items-center z-20 relative${overlay ? ' header-overlay' : ' w-full max-w-7xl mx-auto pb-4 border-b border-white/5'}`}>
-<style>
-  /* Original Vue header: fixed glass bar floating above the hero. */
-  .header-overlay {
-    position: fixed;
-    top: 0;
-    left: 2rem;
-    right: 2rem;
-    margin-top: 1rem;
-    height: 3.75rem;
-    padding: 0 1.75rem;
-    box-sizing: border-box;
-    background: linear-gradient(to bottom, rgba(30, 43, 56, 0.35), rgba(23, 33, 43, 0.42));
-    border: 1px solid var(--cosmic-glass-border);
-    border-radius: 12px;
-    backdrop-filter: var(--cosmic-glass-blur);
-    z-index: var(--cosmic-z-header, 100);
-  }
-  .header-overlay:hover {
-    box-shadow: var(--cosmic-shadow-md), var(--cosmic-glow-blue-sm);
-    border-color: rgba(15, 185, 253, 0.2);
-  }
-  .header-logo { display: flex; align-items: center; cursor: pointer; }
-  .header-logo-icon { width: 2.5rem; height: 2.5rem; }
-  .header-logo-text { width: 4.25rem; margin-left: 0.5rem; }
-  @media (max-width: 768px) {
-    .header-overlay { left: 0.5rem; right: 0.5rem; margin-top: 0.5rem; padding: 0 1rem; border-radius: 8px; }
-  }
-</style>
-  <!-- Left: Cosmicrafts Logo & Global Player Search -->
-  <div class="flex items-center gap-4 sm:gap-6">
-    <a href="/" class="header-logo group" aria-label="Cosmicrafts home">
-      <img src="/assets/icons/cosmicrafts.svg" alt="Cosmicrafts Logo" class="header-logo-icon" />
-      <img id="header-additional-logo" src="/assets/icons/logo.svg" alt="Cosmicrafts" class="header-logo-text" />
+<header class:list={['site-nav', { 'site-nav--over': overlay }]} id="top">
+  <div class="wrap nav-inner">
+    <a class="brand" href={root} data-hash={locale ? undefined : ''} aria-label="Cosmicrafts">
+      <img class="brand-mark" src="/assets/icons/cosmicrafts.svg" alt="" width="40" height="40" />
+      <img class="brand-wordmark" src="/assets/icons/logo.svg" alt="Cosmicrafts" height="32" data-wordmark />
     </a>
-
-    <!-- Global Player Search Bar -->
-    <div class="relative hidden sm:block">
-      <div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900/60 border border-white/10 focus-within:border-cyan-400/50 focus-within:bg-slate-900/90 transition">
-        <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-        </svg>
-        <input
-          id="header-player-search"
-          type="text"
-          placeholder="Search commanders..."
-          class="bg-transparent text-xs text-white placeholder-slate-500 focus:outline-none w-36 lg:w-48 font-mono"
-        />
+    <nav class="site-nav-links" aria-label={t.menu.main}>
+      {links.map(([name, path]) => <a class="site-nav-link" {...to(path)} {...both((x) => x.nav[name])}>{t.nav[name]}</a>)}
+    </nav>
+    <div class="nav-actions">
+      {SOCIAL.map(([name, href, icon]) => (
+        <a class="social-icon-link social-icon-link--header" href={href} target="_blank" rel="noopener" aria-label={name}><img src={`/assets/icons/${icon}.svg`} alt="" /></a>
+      ))}
+      {locale ? <Fragment><slot name="language" /></Fragment> : <LanguageSelector context="header" />}
+      <div class="account">
+        <button class="button button-small button-outline account-enter" type="button" id="btn-open-login" aria-label={t.account.enter}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" /></svg>
+          <span {...both((x) => x.account.enter)}>{t.account.enter}</span>
+        </button>
+        <details class="site-language account-menu" id="user-menu" hidden>
+          <summary aria-label={t.account.profile}><img id="header-avatar-img" src="/assets/avatar.webp" alt="" width="32" height="32" /><span class="account-name" id="header-username"></span></summary>
+          <nav>
+            <a href="/profile/" {...both((x) => x.account.profile)}>{t.account.profile}</a>
+            <button type="button" id="btn-logout" {...both((x) => x.account.out)}>{t.account.out}</button>
+          </nav>
+        </details>
       </div>
-
-      <!-- Search Results Dropdown -->
-      <div
-        id="header-search-results"
-        class="hidden absolute top-full left-0 mt-2 w-64 bg-slate-950/95 border border-white/15 rounded-xl shadow-2xl backdrop-blur-xl p-1.5 z-50 space-y-1 max-h-60 overflow-y-auto"
-      >
-        <!-- Populated dynamically via JS -->
-      </div>
+      <a class="button button-small button-orange" href="/play/" {...both((x) => x.play)}>{t.play}</a>
+      <button class="menu-toggle" type="button" data-menu-toggle data-open={t.menu.open} data-close={t.menu.close} aria-expanded="false" aria-controls="mobile-menu" aria-label={t.menu.open}>☰</button>
     </div>
   </div>
-
-  <!-- Center: Primary navigation (same links + same hover as the Vue header) -->
-  <nav class="hidden lg:flex items-center gap-8" aria-label="Primary">
-    <a href="/games" class="cosmic-hover" data-i18n="header.games">Games</a>
-    <a href="/governance" class="cosmic-hover" data-i18n="header.governance">Governance</a>
-    <a href="/roadmap" class="cosmic-hover" data-i18n="header.roadmap">Roadmap</a>
+  <nav class="mobile-menu" id="mobile-menu" aria-label={t.menu.main} aria-hidden="true">
+    <div class="mobile-menu-actions">
+      {locale ? <Fragment><slot name="language-mobile" /></Fragment> : <LanguageSelector context="mobile" />}
+      <div class="mobile-social-links">
+        {SOCIAL.map(([name, href, icon]) => <a class="social-icon-link" href={href} target="_blank" rel="noopener" aria-label={name}><img src={`/assets/icons/${icon}.svg`} alt="" /></a>)}
+      </div>
+    </div>
+    <div class="mobile-nav-primary">
+      {links.map(([name, path]) => <a {...to(path)} {...both((x) => x.nav[name])}>{t.nav[name]}</a>)}
+    </div>
+    <div class="mobile-nav-cta"><a class="button button-orange mobile-menu-play" href="/play/" {...both((x) => x.playNow)}>{t.playNow}</a></div>
+    <div class="mobile-legal-links">
+      <a href="/privacy/" {...both((x) => x.nav.privacy)}>{t.nav.privacy}</a>
+      <span class="mobile-legal-separator" aria-hidden="true">·</span>
+      <a href="/terms/" {...both((x) => x.nav.terms)}>{t.nav.terms}</a>
+    </div>
+    <div class="mobile-attribution"><a href="https://github.com/openfrontio/openfrontio" target="_blank" rel="noopener">© OpenFront and Contributors</a></div>
   </nav>
-
-  <!-- Right: Account & Language -->
-  <div class="flex items-center space-x-3 sm:space-x-4">
-    <div class="hidden md:block">
-      <LanguageSelector context="header" />
-    </div>
-    <!-- Logged In Content -->
-    <div id="logged-in-container" class="hidden items-center space-x-3 sm:space-x-4">
-      <!-- User Account Avatar & Info -->
-      <div class="relative flex items-center space-x-2 bg-slate-900/40 border border-white/5 pl-3 pr-2 py-1 rounded-lg backdrop-blur-md cursor-pointer group" id="user-menu-trigger">
-        <div class="flex flex-col text-right font-mono hidden sm:flex">
-          <div class="flex items-center justify-end gap-1.5">
-            <span id="header-clan-badge" class="hidden text-[8px] text-purple-400 font-bold font-mono">[TAG]</span>
-            <span id="header-username" class="text-[9px] md:text-[10px] font-bold text-white leading-none">COMMANDER</span>
-          </div>
-          <span id="header-network-label" class="text-[7px] text-emerald-400 tracking-wider leading-none flex items-center justify-end gap-1 mt-0.5">
-            <span class="inline-block w-1 h-1 rounded-full bg-emerald-400 animate-pulse"></span>
-            WOU-ID ONLINE
-          </span>
-        </div>
-
-        <!-- User Avatar Circle -->
-        <div class="relative w-8 h-8 rounded-full border border-cyan-500/30 overflow-hidden group-hover:border-cyan-400 transition-colors duration-300 flex items-center justify-center bg-cyan-950/40">
-          <img id="header-avatar-img" src="" alt="User Avatar" class="hidden w-full h-full object-cover" />
-          <span id="header-avatar-emoji" class="text-xs">🎮</span>
-        </div>
-
-        <!-- Sci-fi Dropdown Menu -->
-        <Panel id="user-dropdown" class="absolute top-full mt-2 right-0 w-64 p-4 hidden flex-col gap-3 font-mono text-[10px] text-slate-400 z-50 text-left">
-          <div class="border-b border-white/5 pb-2">
-            <span class="text-cyan-400 block text-[9px] tracking-wider mb-0.5">[ NETWORK IDENTITY ]</span>
-            <span id="dropdown-user-name" class="text-white font-bold block truncate">Commander</span>
-            <span id="dropdown-user-handle" class="text-xs text-cyan-400 select-text">@handle</span>
-          </div>
-
-          <!-- View Profile Navigation Link -->
-          <a href="/profile" class="w-full py-2 bg-cyan-500/10 border border-cyan-500/20 hover:bg-cyan-500/25 hover:border-cyan-400/40 text-cyan-400 hover:text-cyan-300 font-mono text-[9px] tracking-widest uppercase rounded text-center transition-all duration-300 mt-0.5">
-            View Profile
-          </a>
-
-          <button id="btn-logout" type="button" class="w-full py-2 bg-rose-500/10 border border-rose-500/20 hover:bg-rose-500/20 text-rose-400 font-mono text-[9px] tracking-widest uppercase rounded transition-all duration-300 cursor-pointer">
-            Disconnect
-          </button>
-        </Panel>
-      </div>
-    </div>
-
-    <!-- Logged Out Content -->
-    <div id="logged-out-container" class="flex items-center">
-      <button id="btn-open-login" type="button" class="cosmic-button cosmic-button-outline-primary min-h-[44px]">
-        <span class="button-text" data-i18n="header.connect">Connect</span>
-        <span class="button-glow"></span>
-        <span class="button-particles"></span>
-      </button>
-    </div>
-  </div>
-
-  <!-- Global Auth Modal -->
-  <AuthModal />
 </header>
+<AuthModal locale={locale} />
 
 <script>
-  import { wouAuth, type PlayerAccount } from '@worldofunreal/id';
-  wouAuth.setDefaultContext('cosmicrafts');
+  import { wouAuth, type PlayerAccount } from '../site/wouid';
+  const $ = <E extends HTMLElement>(selector: string) => document.querySelector<E>(selector)!;
 
-  // UI selectors
-  const loggedInContainer = document.getElementById('logged-in-container');
-  const loggedOutContainer = document.getElementById('logged-out-container');
-  const btnOpenLogin = document.getElementById('btn-open-login');
-  const btnLogout = document.getElementById('btn-logout');
-
-  // Header Elements
-  const headerUsername = document.getElementById('header-username');
-  const headerClanBadge = document.getElementById('header-clan-badge');
-  const headerAvatarImg = document.getElementById('header-avatar-img') as HTMLImageElement;
-  const headerAvatarEmoji = document.getElementById('header-avatar-emoji');
-
-  // Dropdown Elements
-  const trigger = document.getElementById('user-menu-trigger');
-  const dropdown = document.getElementById('user-dropdown');
-  const dropdownUserName = document.getElementById('dropdown-user-name');
-  const dropdownUserHandle = document.getElementById('dropdown-user-handle');
-
-  function renderHeaderAuth(user: PlayerAccount | null) {
-    if (user) {
-      loggedInContainer?.classList.remove('hidden');
-      loggedInContainer?.classList.add('flex');
-      loggedOutContainer?.classList.add('hidden');
-
-      if (headerUsername) headerUsername.textContent = (user.display_name || user.username || 'COMMANDER').toUpperCase();
-
-      if (user.clan_tag && headerClanBadge) {
-        headerClanBadge.textContent = `[${user.clan_tag.toUpperCase()}]`;
-        headerClanBadge.classList.remove('hidden');
-      } else if (headerClanBadge) {
-        headerClanBadge.classList.add('hidden');
-      }
-
-      if (user.profile?.avatar_url && headerAvatarImg) {
-        headerAvatarImg.src = user.profile.avatar_url;
-        headerAvatarImg.classList.remove('hidden');
-        headerAvatarEmoji?.classList.add('hidden');
-      } else if (headerAvatarEmoji) {
-        const emoji = (user.profile as any)?.custom_attributes?.animal_emoji || '🎮';
-        headerAvatarEmoji.textContent = emoji;
-        headerAvatarEmoji.classList.remove('hidden');
-        headerAvatarImg?.classList.add('hidden');
-      }
-
-      // Dropdown data
-      if (dropdownUserName) dropdownUserName.textContent = user.display_name || user.username || 'Commander';
-      if (dropdownUserHandle) dropdownUserHandle.textContent = user.username ? `@${user.username}` : '@commander';
-    } else {
-      loggedInContainer?.classList.add('hidden');
-      loggedInContainer?.classList.remove('flex');
-      loggedOutContainer?.classList.remove('hidden');
-    }
+  // --- the account ---
+  const enter = $('#btn-open-login'), account = $<HTMLDetailsElement>('#user-menu');
+  function show(user: PlayerAccount | null) {
+    enter.hidden = !!user;
+    account.hidden = !user;
+    if (!user) return;
+    $('#header-username').textContent = user.display_name || user.username || 'Cosmicrafts';
+    if (user.profile?.avatar_url) $<HTMLImageElement>('#header-avatar-img').src = user.profile.avatar_url;
   }
+  enter.addEventListener('click', () => wouAuth.openModal());
+  $('#btn-logout').addEventListener('click', () => { account.open = false; wouAuth.logout(); });
+  window.addEventListener('wou:auth-state-change', (e) => show((e as CustomEvent).detail?.user || null));
+  show(wouAuth.getUser());
 
-  // Open modal
-  btnOpenLogin?.addEventListener('click', () => {
-    wouAuth.openModal();
+  // --- the menus ---
+  const menu = $('#mobile-menu'), toggle = $('[data-menu-toggle]'), drops = [...document.querySelectorAll<HTMLDetailsElement>('.site-language')];
+  function open(on: boolean) {
+    menu.classList.toggle('is-open', on);
+    toggle.textContent = on ? '×' : '☰';
+    toggle.setAttribute('aria-expanded', String(on));
+    toggle.setAttribute('aria-label', toggle.dataset[on ? 'close' : 'open']!);
+    menu.setAttribute('aria-hidden', String(!on));
+  }
+  toggle.addEventListener('click', () => open(!menu.classList.contains('is-open')));
+  menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => open(false)));
+  document.addEventListener('pointerdown', ({ target }) => {
+    if (!menu.contains(target as Node) && !toggle.contains(target as Node)) open(false);
+    for (const d of drops) if (!d.contains(target as Node)) d.open = false;
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    for (const d of drops) if (d.open) { d.open = false; d.querySelector('summary')!.focus(); return; }
+    if (menu.classList.contains('is-open')) { open(false); toggle.focus(); }
   });
 
-  // Logout
-  btnLogout?.addEventListener('click', (e) => {
-    wouAuth.logout();
-    dropdown?.classList.add('hidden');
-    dropdown?.classList.remove('flex');
-    e.stopPropagation();
-  });
-
-  // Setup dropdown toggle
-  trigger?.addEventListener('click', (e) => {
-    dropdown?.classList.toggle('hidden');
-    dropdown?.classList.toggle('flex');
-    e.stopPropagation();
-  });
-
-  dropdown?.addEventListener('click', (e) => {
-    e.stopPropagation();
-  });
-
-  document.addEventListener('click', () => {
-    dropdown?.classList.add('hidden');
-    dropdown?.classList.remove('flex');
-  });
-
-  // Player Search Logic
-  const searchInput = document.getElementById('header-player-search') as HTMLInputElement;
-  const searchResults = document.getElementById('header-search-results');
-  let searchDebounceTimer: any = null;
-
-  searchInput?.addEventListener('input', () => {
-    clearTimeout(searchDebounceTimer);
-    const query = searchInput.value.trim();
-
-    if (!query || query.length < 2) {
-      searchResults?.classList.add('hidden');
-      if (searchResults) searchResults.innerHTML = '';
-      return;
-    }
-
-    searchDebounceTimer = setTimeout(async () => {
-      try {
-        const players = await wouAuth.searchPlayers(query, 5);
-        if (!searchResults) return;
-
-        if (players.length === 0) {
-          searchResults.innerHTML = `
-            <div class="px-3 py-2 text-[10px] text-slate-500 font-mono text-center">
-              No commanders found
-            </div>
-          `;
-          searchResults.classList.remove('hidden');
-          return;
-        }
-
-        searchResults.innerHTML = players
-          .map((p) => {
-            const avatar = p.avatar_url
-              ? `<img src="${p.avatar_url}" class="w-5 h-5 rounded-full object-cover shrink-0" />`
-              : `<div class="w-5 h-5 rounded-full bg-cyan-500/20 border border-cyan-500/30 flex items-center justify-center text-[10px] shrink-0">${p.animal_emoji || '🎮'}</div>`;
-            const clan = p.clan_tag ? `<span class="text-[9px] font-mono text-purple-400 font-bold ml-1">[${p.clan_tag}]</span>` : '';
-
-            return `
-              <a
-                href="https://worldofunreal.com/profile/${p.username}"
-                target="_blank"
-                class="flex items-center gap-2 p-1.5 rounded-lg hover:bg-white/10 transition group"
-              >
-                ${avatar}
-                <div class="min-w-0 flex-1 text-left">
-                  <div class="flex items-center text-[11px] font-bold text-white group-hover:text-cyan-400 truncate">
-                    <span>${p.display_name}</span>
-                    ${clan}
-                  </div>
-                  <p class="text-[9px] font-mono text-slate-400 truncate">@${p.username}</p>
-                </div>
-              </a>
-            `;
-          })
-          .join('');
-
-        searchResults.classList.remove('hidden');
-      } catch {
-        // Ignore search error
-      }
-    }, 250);
-  });
-
-  // Hide search dropdown on click outside
-  document.addEventListener('click', (e) => {
-    if (!searchInput?.contains(e.target as Node) && !searchResults?.contains(e.target as Node)) {
-      searchResults?.classList.add('hidden');
-    }
-  });
-
-  // Header text logo follows the language (same map as the Vue header)
-  const headerLogoMap = {
-    zh: '/assets/icons/logo-cn.svg',
-    ko: '/assets/icons/logo-kr.svg',
-    ja: '/assets/icons/logo-jp.svg',
-    ru: '/assets/icons/logo-ru.svg',
-    ar: '/assets/icons/logo-ar.svg',
-  };
-  const headerLogoImg = document.getElementById('header-additional-logo') as HTMLImageElement;
-  const paintHeaderLogo = () => {
-    if (!headerLogoImg) return;
-    const lang = (window as any).CC?.lang || 'en';
-    headerLogoImg.src = headerLogoMap[lang] || '/assets/icons/logo.svg';
-  };
-  document.addEventListener('cc:lang', paintHeaderLogo);
-  paintHeaderLogo();
-
-  // Listen to Auth State Changes
-  window.addEventListener('wou:auth-state-change', (e: any) => {
-    renderHeaderAuth(e.detail?.user || null);
-  });
-
-  // Initial Check
-  renderHeaderAuth(wouAuth.getUser());
+  // --- the language ---
+  document.querySelectorAll<HTMLAnchorElement>('[data-site-language]').forEach((a) => a.addEventListener('click', () => {
+    try { localStorage.setItem('cc-lang', a.dataset.siteLanguage!); } catch { /* the address already says it */ }
+    a.hash = location.hash;
+  }));
+  // Pages other than the landing change their words in place. The bar only knows Spanish and English.
+  const wordmarks: Record<string, string> = { zh: 'cn', ko: 'kr', ja: 'jp', ru: 'ru', ar: 'ar' };
+  function speak() {
+    const lang: string = (window as any).CC?.lang || 'en', es = lang === 'es';
+    document.querySelectorAll<HTMLElement>('[data-es]').forEach((el) => { el.textContent = es ? el.dataset.es! : el.dataset.en!; });
+    document.querySelectorAll<HTMLAnchorElement>('a[data-hash]').forEach((a) => a.setAttribute('href', (es ? '/es/' : '/') + a.dataset.hash));
+    $<HTMLImageElement>('[data-wordmark]').src = `/assets/icons/logo${wordmarks[lang] ? `-${wordmarks[lang]}` : ''}.svg`;
+  }
+  if ((window as any).CC) speak();
+  document.addEventListener('cc:lang', speak);
 </script>

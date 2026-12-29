@@ -1,4 +1,8 @@
 ---
+interface Props { locale?: 'es' | 'en' }
+const { locale } = Astro.props;
+/** Pages without a language of their own change it in place: Header.astro swaps data-en and data-es. */
+const es = locale === 'es', both = (en: string, es: string) => locale ? {} : { 'data-en': en, 'data-es': es };
 ---
 
 <div id="wou-auth-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
@@ -20,10 +24,8 @@
 
     <!-- Title / Subtitle -->
     <div class="mb-5 text-left">
-      <h2 id="modal-title" class="text-xl font-black uppercase tracking-tight text-white">Connect to Cosmicrafts</h2>
-      <p id="modal-subtitle" class="text-xs text-slate-400 mt-1 font-light">
-        Authenticate via World of Unreal Identity to link cross-game profiles and assets.
-      </p>
+      <h2 id="modal-title" class="text-xl font-black uppercase tracking-tight text-white" {...both('Connect to Cosmicrafts', 'Entrar a Cosmicrafts')}>{es ? 'Entrar a Cosmicrafts' : 'Connect to Cosmicrafts'}</h2>
+      <p id="modal-subtitle" class="text-xs text-slate-400 mt-1 font-light" {...both('Your WouID is one account for every World of Unreal game.', 'Tu WouID es una sola cuenta para todos los juegos de World of Unreal.')}>{es ? 'Tu WouID es una sola cuenta para todos los juegos de World of Unreal.' : 'Your WouID is one account for every World of Unreal game.'}</p>
     </div>
 
     <!-- Alert / Error Banner -->
@@ -34,21 +36,15 @@
 
     <!-- Tab Selector -->
     <div id="modal-tabs" class="flex p-1 bg-slate-900 border border-white/10 rounded-xl mb-5 text-[11px] font-mono">
-      <button id="tab-btn-email" type="button" class="flex-1 py-1.5 font-bold rounded-lg bg-cyan-500 text-slate-950 shadow-md transition-all cursor-pointer">
-        Email OTP
-      </button>
-      <button id="tab-btn-social" type="button" class="flex-1 py-1.5 font-bold rounded-lg text-slate-400 hover:text-white transition-all cursor-pointer">
-        Social
-      </button>
+      <button id="tab-btn-email" type="button" class="flex-1 py-1.5 font-bold rounded-lg bg-cyan-500 text-slate-950 shadow-md transition-all cursor-pointer" {...both('Email OTP', 'Correo')}>{es ? 'Correo' : 'Email OTP'}</button>
+      <button id="tab-btn-social" type="button" class="flex-1 py-1.5 font-bold rounded-lg text-slate-400 hover:text-white transition-all cursor-pointer" {...both('Social', 'Redes')}>{es ? 'Redes' : 'Social'}</button>
     </div>
 
     <!-- TAB 1: EMAIL OTP -->
     <div id="tab-content-email" class="space-y-4">
       <form id="form-request-otp" class="space-y-4 text-left">
         <div>
-          <label for="wou-input-email" class="block text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1.5">
-            Commander Email Address
-          </label>
+          <label for="wou-input-email" class="block text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1.5" {...both('Commander Email Address', 'Tu correo')}>{es ? 'Tu correo' : 'Commander Email Address'}</label>
           <input
             id="wou-input-email"
             type="email"
@@ -63,15 +59,13 @@
           type="submit"
           class="w-full py-2.5 px-4 mt-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs font-mono uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/20 cursor-pointer"
         >
-          <span>Send Verification Code</span>
+          <span {...both('Send Verification Code', 'Enviarme un código')}>{es ? 'Enviarme un código' : 'Send Verification Code'}</span>
         </button>
       </form>
 
       <form id="form-verify-otp" class="hidden space-y-4">
         <div>
-          <label class="block text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-3 text-center">
-            6-Digit Security Code
-          </label>
+          <label class="block text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-3 text-center" {...both('6-Digit Security Code', 'Código de 6 dígitos')}>{es ? 'Código de 6 dígitos' : '6-Digit Security Code'}</label>
           <div class="flex justify-between gap-1.5">
             <input type="text" inputmode="numeric" maxlength="1" class="otp-digit w-11 h-12 text-center text-lg font-mono font-bold bg-slate-900 border border-white/20 rounded-xl focus:outline-none focus:border-cyan-400 text-white" />
             <input type="text" inputmode="numeric" maxlength="1" class="otp-digit w-11 h-12 text-center text-lg font-mono font-bold bg-slate-900 border border-white/20 rounded-xl focus:outline-none focus:border-cyan-400 text-white" />
@@ -87,16 +81,12 @@
           type="submit"
           class="w-full py-2.5 px-4 rounded-xl bg-cyan-400 text-slate-950 font-bold text-xs font-mono uppercase tracking-wider hover:bg-cyan-300 transition-all flex items-center justify-center gap-2 shadow-lg cursor-pointer"
         >
-          <span>Verify & Connect</span>
+          <span {...both('Verify & Connect', 'Entrar')}>{es ? 'Entrar' : 'Verify & Connect'}</span>
         </button>
 
         <div class="flex items-center justify-between text-[10px] font-mono text-slate-400 pt-1">
-          <button id="btn-change-email" type="button" class="hover:text-white transition-colors cursor-pointer">
-            ← Change Email
-          </button>
-          <button id="btn-resend-otp" type="button" class="text-cyan-400 hover:underline cursor-pointer">
-            Resend Code
-          </button>
+          <button id="btn-change-email" type="button" class="hover:text-white transition-colors cursor-pointer" {...both('← Change Email', '← Cambiar correo')}>{es ? '← Cambiar correo' : '← Change Email'}</button>
+          <button id="btn-resend-otp" type="button" class="text-cyan-400 hover:underline cursor-pointer" {...both('Resend Code', 'Enviar otro código')}>{es ? 'Enviar otro código' : 'Resend Code'}</button>
         </div>
       </form>
     </div>
@@ -106,41 +96,42 @@
       <button data-provider="discord" class="social-btn w-full py-2.5 px-4 rounded-xl bg-[#5865F2]/15 border border-[#5865F2]/30 hover:bg-[#5865F2]/25 text-white flex items-center justify-between transition-all cursor-pointer">
         <div class="flex items-center gap-3">
           <svg class="w-4 h-4 fill-current text-[#5865F2]" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
-          <span>DISCORD AUTH</span>
+          <span>Discord</span>
         </div>
-        <span class="text-[9px] text-slate-500">[ INSTANT ]</span>
       </button>
 
       <button data-provider="google" class="social-btn w-full py-2.5 px-4 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 text-white flex items-center justify-between transition-all cursor-pointer">
         <div class="flex items-center gap-3">
           <svg class="w-4 h-4" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>
-          <span>GOOGLE ACCOUNT</span>
+          <span>Google</span>
         </div>
-        <span class="text-[9px] text-slate-500">[ INSTANT ]</span>
-      </button>
-
-      <button data-provider="twitter" class="social-btn w-full py-2.5 px-4 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 text-white flex items-center justify-between transition-all cursor-pointer">
-        <div class="flex items-center gap-3">
-          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-          <span>X / TWITTER</span>
-        </div>
-        <span class="text-[9px] text-slate-500">[ INSTANT ]</span>
       </button>
 
       <button data-provider="meta" class="social-btn w-full py-2.5 px-4 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 text-white flex items-center justify-between transition-all cursor-pointer">
         <div class="flex items-center gap-3">
           <svg class="w-4 h-4 fill-current text-[#0081FB]" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-          <span>META ACCOUNT</span>
+          <span>Facebook</span>
         </div>
-        <span class="text-[9px] text-slate-500">[ INSTANT ]</span>
       </button>
     </div>
   </div>
 </div>
 
 <script>
-  import { wouAuth } from '@worldofunreal/id';
-  wouAuth.setDefaultContext('cosmicrafts');
+  import { wouAuth } from '../site/wouid';
+
+  const say = (en: string, es: string) => ((window as any).CC?.lang ?? document.documentElement.lang) === 'es' ? es : en;
+  /** What a button says while it works. */
+  async function busy(button: HTMLElement, words: string, work: () => Promise<void>) {
+    const label = button.querySelector('span')!, before = label.textContent;
+    button.setAttribute('disabled', 'true');
+    label.textContent = words;
+    try { await work(); } finally { button.removeAttribute('disabled'); label.textContent = before; }
+  }
+  const refused = (err: any) => {
+    const { message, retryAfterSeconds: wait } = wouAuth.describeOtpError(err);
+    return say(message, wait ? `Demasiados códigos. Espera ${wait} segundos.` : 'No se pudo enviar el código. Revisa el correo o espera un minuto.');
+  };
 
   const modal = document.getElementById('wou-auth-modal');
   const closeBtn = document.getElementById('modal-close-btn');
@@ -162,13 +153,13 @@
   // Resend cooldown: 60s client-side + server 429 wait, rendered on the button.
   let resendCooldownUntil = 0;
   let resendTick: any = null;
-  const resendLabel = btnResendOtp?.textContent ?? 'Resend Code';
   function armResendCooldown(ms: number) {
     resendCooldownUntil = Date.now() + ms;
     btnResendOtp?.setAttribute('disabled', 'true');
     if (resendTick) clearInterval(resendTick);
     const render = () => {
       const left = Math.max(0, Math.ceil((resendCooldownUntil - Date.now()) / 1000));
+      const resendLabel = say('Resend Code', 'Enviar otro código');
       if (btnResendOtp) btnResendOtp.textContent = left > 0 ? `${resendLabel} (${left}s)` : resendLabel;
       if (left <= 0) {
         if (resendTick) clearInterval(resendTick);
@@ -237,22 +228,13 @@
     if (!email) return;
 
     try {
-      const submitBtn = document.getElementById('btn-submit-email');
-      submitBtn?.setAttribute('disabled', 'true');
-      submitBtn!.textContent = 'Sending Code...';
-
-      await wouAuth.requestOtp(email, false);
+      await busy(document.getElementById('btn-submit-email')!, say('Sending Code...', 'Enviando...'), async () => { await wouAuth.requestOtp(email, false); });
       currentEmail = email;
-
       formRequestOtp.classList.add('hidden');
       formVerifyOtp.classList.remove('hidden');
       otpDigits[0]?.focus();
     } catch (err: any) {
-      showError(wouAuth.describeOtpError(err).message);
-    } finally {
-      const submitBtn = document.getElementById('btn-submit-email');
-      submitBtn?.removeAttribute('disabled');
-      submitBtn!.textContent = 'Send Verification Code';
+      showError(refused(err));
     }
   });
 
@@ -278,23 +260,15 @@
 
     const code = Array.from(otpDigits).map(d => d.value).join('');
     if (code.length !== 6) {
-      showError('Please enter the 6-digit code.');
+      showError(say('Please enter the 6-digit code.', 'Escribe los 6 dígitos del código.'));
       return;
     }
 
     try {
-      const submitBtn = document.getElementById('btn-submit-otp');
-      submitBtn?.setAttribute('disabled', 'true');
-      submitBtn!.textContent = 'Authenticating...';
-
-      await wouAuth.verifyOtp(currentEmail, code);
+      await busy(document.getElementById('btn-submit-otp')!, say('Authenticating...', 'Entrando...'), async () => { await wouAuth.verifyOtp(currentEmail, code); });
       modal?.classList.add('hidden');
-    } catch (err: any) {
-      showError(err.message || 'Invalid or expired code.');
-    } finally {
-      const submitBtn = document.getElementById('btn-submit-otp');
-      submitBtn?.removeAttribute('disabled');
-      submitBtn!.textContent = 'Verify & Connect';
+    } catch {
+      showError(say('Invalid or expired code.', 'El código no es correcto o ya venció.'));
     }
   });
 
@@ -308,12 +282,11 @@
     if (!currentEmail || Date.now() < resendCooldownUntil) return;
     try {
       await wouAuth.requestOtp(currentEmail, false);
-      alert(`New code sent to ${currentEmail}`);
       armResendCooldown(60000);
     } catch (err: any) {
       const d = wouAuth.describeOtpError(err);
       if (d.retryAfterSeconds) armResendCooldown(d.retryAfterSeconds * 1000);
-      showError(d.message);
+      showError(refused(err));
     }
   });
 
